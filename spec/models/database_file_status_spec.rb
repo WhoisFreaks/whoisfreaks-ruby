@@ -57,6 +57,12 @@ describe WhoisFreaks::DatabaseFileStatus do
     end
   end
 
+  describe 'test attribute "threat_feed"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "database_updates"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

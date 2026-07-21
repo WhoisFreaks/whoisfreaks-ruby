@@ -25,6 +25,8 @@ module WhoisFreaks
 
     attr_accessor :dropped_with_backlinks
 
+    attr_accessor :threat_feed
+
     attr_accessor :database_updates
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -35,6 +37,7 @@ module WhoisFreaks
         :'cleaned_expired' => :'cleaned_expired',
         :'dropped' => :'dropped',
         :'dropped_with_backlinks' => :'dropped_with_backlinks',
+        :'threat_feed' => :'threat_feed',
         :'database_updates' => :'database_updates'
       }
     end
@@ -52,6 +55,7 @@ module WhoisFreaks
         :'cleaned_expired' => :'DateRangeStatus',
         :'dropped' => :'DateRangeStatus',
         :'dropped_with_backlinks' => :'DateRangeStatus',
+        :'threat_feed' => :'ThreatFeedStatus',
         :'database_updates' => :'DatabaseUpdates'
       }
     end
@@ -97,6 +101,10 @@ module WhoisFreaks
         self.dropped_with_backlinks = attributes[:'dropped_with_backlinks']
       end
 
+      if attributes.key?(:'threat_feed')
+        self.threat_feed = attributes[:'threat_feed']
+      end
+
       if attributes.key?(:'database_updates')
         self.database_updates = attributes[:'database_updates']
       end
@@ -127,6 +135,7 @@ module WhoisFreaks
           cleaned_expired == o.cleaned_expired &&
           dropped == o.dropped &&
           dropped_with_backlinks == o.dropped_with_backlinks &&
+          threat_feed == o.threat_feed &&
           database_updates == o.database_updates
     end
 
@@ -139,7 +148,7 @@ module WhoisFreaks
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [newly, expired, cleaned_expired, dropped, dropped_with_backlinks, database_updates].hash
+      [newly, expired, cleaned_expired, dropped, dropped_with_backlinks, threat_feed, database_updates].hash
     end
 
     # Builds the object from hash

@@ -94,7 +94,7 @@ module WhoisFreaks
         @api_client.config.logger.debug 'Calling API: AccountApi.database_file_status ...'
       end
       # resource path
-      local_var_path = '/v3.3/status'
+      local_var_path = '/v3.4/status'
 
       # query parameters
       query_params = opts[:query_params] || {}
