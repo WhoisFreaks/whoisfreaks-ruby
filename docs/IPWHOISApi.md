@@ -29,7 +29,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::IPWHOISApi.new
-ip = 'ip_example' # String | 
+ip = '8.8.8.8' # String | 
 opts = {
   format: 'json' # String | 
 }

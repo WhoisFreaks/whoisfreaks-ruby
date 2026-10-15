@@ -5,9 +5,9 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **total_pages** | **Integer** |  | [optional] |
-| **curren_page** | **Integer** |  | [optional] |
+| **current_page** | **Integer** |  | [optional] |
 | **total_records** | **Integer** |  | [optional] |
-| **historical_dns** | [**Array&lt;DnsResponse&gt;**](DnsResponse.md) |  | [optional] |
+| **historical_dns_records** | [**Array&lt;DnsResponse&gt;**](DnsResponse.md) |  | [optional] |
 
 ## Example
 
@@ -16,9 +16,9 @@ require 'whoisfreaks'
 
 instance = WhoisFreaks::HistoricalDnsResponse.new(
   total_pages: null,
-  curren_page: null,
+  current_page: null,
   total_records: null,
-  historical_dns: null
+  historical_dns_records: null
 )
 ```
 

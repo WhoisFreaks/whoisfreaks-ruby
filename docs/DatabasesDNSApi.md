@@ -32,7 +32,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesDNSApi.new
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin
@@ -105,7 +105,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesDNSApi.new
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin
@@ -178,7 +178,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesDNSApi.new
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin

@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -47,9 +47,9 @@ describe 'WHOISApi' do
 
   # unit tests for whois_history
   # Historical WHOIS records for a domain
+  # Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
   # @param domain_name Domain to fetch historical WHOIS records for
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :page Page number
   # @option opts [String] :format 
   # @return [WhoisHistoricalResponse]
   describe 'whois_history test' do

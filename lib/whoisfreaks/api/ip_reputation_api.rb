@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -88,7 +88,7 @@ module WhoisFreaks
     end
 
     # IP Reputation Lookup
-    # Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+    # Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
     # @param ip [String] 
     # @param [Hash] opts the optional parameters
     # @return [IpReputationResponse]
@@ -98,7 +98,7 @@ module WhoisFreaks
     end
 
     # IP Reputation Lookup
-    # Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+    # Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
     # @param ip [String] 
     # @param [Hash] opts the optional parameters
     # @return [Array<(IpReputationResponse, Integer, Hash)>] IpReputationResponse data, response status code and response headers

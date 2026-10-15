@@ -32,7 +32,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DatabasesIPGeolocationApi.new
-date = Date.parse('2013-10-20') # Date | 
+date = Date.parse('2026-10-01') # Date | 
 
 begin
   # IP to City Snapshot
@@ -171,7 +171,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DatabasesIPGeolocationApi.new
-date = Date.parse('2013-10-20') # Date | 
+date = Date.parse('2026-10-01') # Date | 
 
 begin
   # IP to Country Snapshot

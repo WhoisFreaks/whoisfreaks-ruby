@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module WhoisFreaks
-  # Reverse WHOIS response. Pagination keys are capitalized (Total_Result/Total_Pages/Current_Page) as returned by the API.
+  # Reverse WHOIS response. Pagination keys (total_Result, total_Pages, current_Page) are spelled as the API returns them.
   class ReverseWhoisResponse
     attr_accessor :total_result
 
@@ -27,9 +27,9 @@ module WhoisFreaks
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'total_result' => :'Total_Result',
-        :'total_pages' => :'Total_Pages',
-        :'current_page' => :'Current_Page',
+        :'total_result' => :'total_Result',
+        :'total_pages' => :'total_Pages',
+        :'current_page' => :'current_Page',
         :'whois_domains_historical' => :'whois_domains_historical'
       }
     end

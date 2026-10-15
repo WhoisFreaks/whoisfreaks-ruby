@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -35,7 +35,7 @@ describe 'DatabasesThreatFeedApi' do
   # unit tests for download_threat_feed_malware
   # Download the daily malware threat feed (CSV)
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+  # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
   # @return [File]
   describe 'download_threat_feed_malware test' do
     it 'should work' do
@@ -56,7 +56,7 @@ describe 'DatabasesThreatFeedApi' do
   # unit tests for download_threat_feed_phishing
   # Download the daily phishing threat feed (CSV)
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+  # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
   # @return [File]
   describe 'download_threat_feed_phishing test' do
     it 'should work' do
@@ -77,7 +77,7 @@ describe 'DatabasesThreatFeedApi' do
   # unit tests for download_threat_feed_spam
   # Download the daily spam threat feed (CSV)
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+  # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
   # @return [File]
   describe 'download_threat_feed_spam test' do
     it 'should work' do

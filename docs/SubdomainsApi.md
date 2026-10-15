@@ -29,12 +29,12 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::SubdomainsApi.new
-domain = 'domain_example' # String | 
+domain = 'whoisfreaks.com' # String | 
 opts = {
-  after: Date.parse('2013-10-20'), # Date | 
-  before: Date.parse('2013-10-20'), # Date | 
+  after: Date.parse('2026-01-01'), # Date | 
+  before: Date.parse('2026-10-01'), # Date | 
   status: 'active', # String | 
-  page: 56, # Integer | 
+  page: 1, # Integer | 
   format: 'json' # String | 
 }
 

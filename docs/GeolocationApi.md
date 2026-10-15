@@ -101,7 +101,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::GeolocationApi.new
-ip = 'ip_example' # String | 
+ip = '8.8.8.8' # String | 
 
 begin
   # IP Geolocation Lookup

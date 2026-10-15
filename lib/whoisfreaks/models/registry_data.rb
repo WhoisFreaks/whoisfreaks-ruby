@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -35,7 +35,8 @@ module WhoisFreaks
 
     attr_accessor :domain_status
 
-    attr_accessor :whois_raw_domain
+    # Raw registry WHOIS text (field name spelled as the API returns it)
+    attr_accessor :whois_raw_registery
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -50,7 +51,7 @@ module WhoisFreaks
         :'domain_registrar' => :'domain_registrar',
         :'name_servers' => :'name_servers',
         :'domain_status' => :'domain_status',
-        :'whois_raw_domain' => :'whois_raw_domain'
+        :'whois_raw_registery' => :'whois_raw_registery'
       }
     end
 
@@ -72,7 +73,7 @@ module WhoisFreaks
         :'domain_registrar' => :'RegistrarInformation',
         :'name_servers' => :'Array<String>',
         :'domain_status' => :'Array<String>',
-        :'whois_raw_domain' => :'String'
+        :'whois_raw_registery' => :'String'
       }
     end
 
@@ -141,8 +142,8 @@ module WhoisFreaks
         end
       end
 
-      if attributes.key?(:'whois_raw_domain')
-        self.whois_raw_domain = attributes[:'whois_raw_domain']
+      if attributes.key?(:'whois_raw_registery')
+        self.whois_raw_registery = attributes[:'whois_raw_registery']
       end
     end
 
@@ -176,7 +177,7 @@ module WhoisFreaks
           domain_registrar == o.domain_registrar &&
           name_servers == o.name_servers &&
           domain_status == o.domain_status &&
-          whois_raw_domain == o.whois_raw_domain
+          whois_raw_registery == o.whois_raw_registery
     end
 
     # @see the `==` method
@@ -188,7 +189,7 @@ module WhoisFreaks
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [domain_name, query_time, whois_server, domain_registered, create_date, update_date, expiry_date, domain_registrar, name_servers, domain_status, whois_raw_domain].hash
+      [domain_name, query_time, whois_server, domain_registered, create_date, update_date, expiry_date, domain_registrar, name_servers, domain_status, whois_raw_registery].hash
     end
 
     # Builds the object from hash

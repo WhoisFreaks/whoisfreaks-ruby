@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -95,9 +95,9 @@ module WhoisFreaks
     end
 
     # Historical WHOIS records for a domain
+    # Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
     # @param domain_name [String] Domain to fetch historical WHOIS records for
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :page Page number
     # @option opts [String] :format 
     # @return [WhoisHistoricalResponse]
     def whois_history(domain_name, opts = {})
@@ -106,9 +106,9 @@ module WhoisFreaks
     end
 
     # Historical WHOIS records for a domain
+    # Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
     # @param domain_name [String] Domain to fetch historical WHOIS records for
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :page Page number
     # @option opts [String] :format 
     # @return [Array<(WhoisHistoricalResponse, Integer, Hash)>] WhoisHistoricalResponse data, response status code and response headers
     def whois_history_with_http_info(domain_name, opts = {})
@@ -129,7 +129,6 @@ module WhoisFreaks
       # query parameters
       query_params = opts[:query_params] || {}
       query_params[:'domainName'] = domain_name
-      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
 
       # header parameters

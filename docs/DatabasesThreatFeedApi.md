@@ -33,7 +33,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 opts = {
-  date: 'date_example' # String | Feed date (yyyy-MM-dd); defaults to latest available
+  date: '2026-10-01' # String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 }
 
 begin
@@ -67,7 +67,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **date** | **String** | Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **String** | Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -80,7 +80,7 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 
 
 ## download_threat_feed_malware_sample
@@ -146,7 +146,7 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 
 
 ## download_threat_feed_phishing
@@ -170,7 +170,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 opts = {
-  date: 'date_example' # String | Feed date (yyyy-MM-dd); defaults to latest available
+  date: '2026-10-01' # String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 }
 
 begin
@@ -204,7 +204,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **date** | **String** | Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **String** | Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -217,7 +217,7 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 
 
 ## download_threat_feed_phishing_sample
@@ -283,7 +283,7 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 
 
 ## download_threat_feed_spam
@@ -307,7 +307,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 opts = {
-  date: 'date_example' # String | Feed date (yyyy-MM-dd); defaults to latest available
+  date: '2026-10-01' # String | Feed date (yyyy-MM-dd); omit for the full dump of the feed
 }
 
 begin
@@ -341,7 +341,7 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **date** | **String** | Feed date (yyyy-MM-dd); defaults to latest available | [optional] |
+| **date** | **String** | Feed date (yyyy-MM-dd); omit for the full dump of the feed | [optional] |
 
 ### Return type
 
@@ -354,7 +354,7 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 
 
 ## download_threat_feed_spam_sample
@@ -420,5 +420,5 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/octet-stream
+- **Accept**: application/octet-stream, application/json
 

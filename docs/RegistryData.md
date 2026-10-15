@@ -14,7 +14,7 @@
 | **domain_registrar** | [**RegistrarInformation**](RegistrarInformation.md) |  | [optional] |
 | **name_servers** | **Array&lt;String&gt;** |  | [optional] |
 | **domain_status** | **Array&lt;String&gt;** |  | [optional] |
-| **whois_raw_domain** | **String** |  | [optional] |
+| **whois_raw_registery** | **String** | Raw registry WHOIS text (field name spelled as the API returns it) | [optional] |
 
 ## Example
 
@@ -32,7 +32,7 @@ instance = WhoisFreaks::RegistryData.new(
   domain_registrar: null,
   name_servers: null,
   domain_status: null,
-  whois_raw_domain: null
+  whois_raw_registery: null
 )
 ```
 

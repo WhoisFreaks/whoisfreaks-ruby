@@ -35,7 +35,7 @@ end
 api_instance = WhoisFreaks::DatabasesExpiringDroppedApi.new
 whois = true # Boolean | 
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin
@@ -110,7 +110,7 @@ end
 api_instance = WhoisFreaks::DatabasesExpiringDroppedApi.new
 opts = {
   whois: true, # Boolean | 
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin
@@ -184,8 +184,8 @@ end
 
 api_instance = WhoisFreaks::DatabasesExpiringDroppedApi.new
 opts = {
-  date: Date.parse('2013-10-20'), # Date | yyyy-MM-dd; omit for latest
-  tlds: 'tlds_example' # String | 
+  date: Date.parse('2026-10-01'), # Date | yyyy-MM-dd; omit for latest
+  tlds: 'com,net' # String | 
 }
 
 begin
@@ -260,7 +260,7 @@ end
 api_instance = WhoisFreaks::DatabasesExpiringDroppedApi.new
 whois = true # Boolean | 
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin
@@ -334,7 +334,7 @@ end
 
 api_instance = WhoisFreaks::DatabasesExpiringDroppedApi.new
 opts = {
-  date: Date.parse('2013-10-20') # Date | yyyy-MM-dd; omit for latest
+  date: Date.parse('2026-10-01') # Date | yyyy-MM-dd; omit for latest
 }
 
 begin

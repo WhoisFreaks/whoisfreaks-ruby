@@ -32,7 +32,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DNSApi.new
-type = 'type_example' # String | 
+type = 'A,MX,TXT' # String | 
 dns_bulk_request = WhoisFreaks::DnsBulkRequest.new # DnsBulkRequest | 
 opts = {
   format: 'json' # String | 
@@ -109,10 +109,10 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DNSApi.new
-domain_name = 'domain_name_example' # String | 
-type = 'type_example' # String | 
+domain_name = 'whoisfreaks.com' # String | 
+type = 'A,MX,TXT' # String | 
 opts = {
-  page: 56, # Integer | 
+  page: 1, # Integer | 
   format: 'json' # String | 
 }
 
@@ -188,10 +188,10 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DNSApi.new
-type = 'type_example' # String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+type = 'A,MX,TXT' # String | all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
 opts = {
-  domain_name: 'domain_name_example', # String | 
-  ip_address: 'ip_address_example', # String | Use for PTR lookups
+  domain_name: 'whoisfreaks.com', # String | 
+  ip_address: '8.8.8.8', # String | Use for PTR lookups
   format: 'json' # String | 
 }
 
@@ -267,11 +267,11 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::DNSApi.new
-value = 'value_example' # String | IP, CIDR, or record value
+value = '8.8.8.8' # String | IP, CIDR, or record value
 type = 'a' # String | 
 opts = {
   exact: true, # Boolean | 
-  page: 56, # Integer | 
+  page: 1, # Integer | 
   format: 'json' # String | 
 }
 

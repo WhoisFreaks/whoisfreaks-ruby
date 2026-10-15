@@ -29,7 +29,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::SSLApi.new
-domain_name = 'domain_name_example' # String | 
+domain_name = 'whoisfreaks.com' # String | 
 opts = {
   chain: true, # Boolean | 
   ssl_raw: true, # Boolean | 

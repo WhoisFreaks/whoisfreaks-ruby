@@ -3,7 +3,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -19,14 +19,14 @@ Gem::Specification.new do |s|
   s.name        = "whoisfreaks"
   s.version     = WhoisFreaks::VERSION
   s.platform    = Gem::Platform::RUBY
-  s.authors     = ["OpenAPI-Generator"]
+  s.authors     = ["WhoisFreaks"]
   s.email       = ["support@whoisfreaks.com"]
-  s.homepage    = "https://openapi-generator.tech"
-  s.summary     = "WhoisFreaks API Ruby Gem"
-  s.description = "Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com "
-  s.license     = "Unlicense"
+  s.homepage    = "https://whoisfreaks.com/products/whois-api"
+  s.summary     = "Ruby WHOIS API client: live, historical, reverse and bulk WHOIS, DNS lookup, domain availability, typosquatting"
+  s.description = "Official Ruby client for the WhoisFreaks WHOIS API: live, historical, reverse and bulk WHOIS for 1,529+ TLDs, plus DNS lookup, domain availability, typosquatting, SSL, IP geolocation and IP reputation."
+  s.license     = "MIT"
   s.required_ruby_version = ">= 2.7"
-  s.metadata    = {}
+  s.metadata    = { "source_code_uri" => "https://github.com/WhoisFreaks/whoisfreaks-ruby", "documentation_uri" => "https://whoisfreaks.com/documentation/whois-api", "homepage_uri" => "https://whoisfreaks.com/products/whois-api" }
 
   s.add_runtime_dependency 'faraday', '>= 1.0.1', '< 3.0'
   s.add_runtime_dependency 'faraday-multipart'

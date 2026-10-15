@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module WhoisFreaks
-  # One bulk WHOIS result; success items also carry all WhoisResponse fields.
+  # One bulk WHOIS result. Successful items carry the same fields as a live WHOIS lookup.
   class BulkWhoisItem
     attr_accessor :status
 
@@ -22,12 +22,72 @@ module WhoisFreaks
 
     attr_accessor :error
 
+    attr_accessor :query_time
+
+    attr_accessor :whois_server
+
+    attr_accessor :domain_registered
+
+    attr_accessor :secure_dns
+
+    attr_accessor :domain_handle
+
+    attr_accessor :create_date
+
+    attr_accessor :update_date
+
+    attr_accessor :expiry_date
+
+    attr_accessor :domain_registrar
+
+    attr_accessor :reseller_contact
+
+    attr_accessor :registrant_contact
+
+    attr_accessor :administrative_contact
+
+    attr_accessor :technical_contact
+
+    attr_accessor :billing_contact
+
+    attr_accessor :eligibility_info
+
+    attr_accessor :abuse_contact
+
+    attr_accessor :name_servers
+
+    attr_accessor :domain_status
+
+    attr_accessor :whois_raw_domain
+
+    attr_accessor :registry_data
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'status' => :'status',
         :'domain_name' => :'domain_name',
-        :'error' => :'error'
+        :'error' => :'error',
+        :'query_time' => :'query_time',
+        :'whois_server' => :'whois_server',
+        :'domain_registered' => :'domain_registered',
+        :'secure_dns' => :'secure_dns',
+        :'domain_handle' => :'domain_handle',
+        :'create_date' => :'create_date',
+        :'update_date' => :'update_date',
+        :'expiry_date' => :'expiry_date',
+        :'domain_registrar' => :'domain_registrar',
+        :'reseller_contact' => :'reseller_contact',
+        :'registrant_contact' => :'registrant_contact',
+        :'administrative_contact' => :'administrative_contact',
+        :'technical_contact' => :'technical_contact',
+        :'billing_contact' => :'billing_contact',
+        :'eligibility_info' => :'eligibility_info',
+        :'abuse_contact' => :'abuse_contact',
+        :'name_servers' => :'name_servers',
+        :'domain_status' => :'domain_status',
+        :'whois_raw_domain' => :'whois_raw_domain',
+        :'registry_data' => :'registry_data'
       }
     end
 
@@ -41,7 +101,27 @@ module WhoisFreaks
       {
         :'status' => :'Boolean',
         :'domain_name' => :'String',
-        :'error' => :'String'
+        :'error' => :'String',
+        :'query_time' => :'String',
+        :'whois_server' => :'String',
+        :'domain_registered' => :'String',
+        :'secure_dns' => :'Boolean',
+        :'domain_handle' => :'String',
+        :'create_date' => :'String',
+        :'update_date' => :'String',
+        :'expiry_date' => :'String',
+        :'domain_registrar' => :'RegistrarInformation',
+        :'reseller_contact' => :'ResellerContact',
+        :'registrant_contact' => :'PersonalInformation',
+        :'administrative_contact' => :'PersonalInformation',
+        :'technical_contact' => :'PersonalInformation',
+        :'billing_contact' => :'PersonalInformation',
+        :'eligibility_info' => :'EligibilityInfo',
+        :'abuse_contact' => :'RegistrarInformation',
+        :'name_servers' => :'Array<String>',
+        :'domain_status' => :'Array<String>',
+        :'whois_raw_domain' => :'String',
+        :'registry_data' => :'RegistryData'
       }
     end
 
@@ -77,6 +157,90 @@ module WhoisFreaks
       if attributes.key?(:'error')
         self.error = attributes[:'error']
       end
+
+      if attributes.key?(:'query_time')
+        self.query_time = attributes[:'query_time']
+      end
+
+      if attributes.key?(:'whois_server')
+        self.whois_server = attributes[:'whois_server']
+      end
+
+      if attributes.key?(:'domain_registered')
+        self.domain_registered = attributes[:'domain_registered']
+      end
+
+      if attributes.key?(:'secure_dns')
+        self.secure_dns = attributes[:'secure_dns']
+      end
+
+      if attributes.key?(:'domain_handle')
+        self.domain_handle = attributes[:'domain_handle']
+      end
+
+      if attributes.key?(:'create_date')
+        self.create_date = attributes[:'create_date']
+      end
+
+      if attributes.key?(:'update_date')
+        self.update_date = attributes[:'update_date']
+      end
+
+      if attributes.key?(:'expiry_date')
+        self.expiry_date = attributes[:'expiry_date']
+      end
+
+      if attributes.key?(:'domain_registrar')
+        self.domain_registrar = attributes[:'domain_registrar']
+      end
+
+      if attributes.key?(:'reseller_contact')
+        self.reseller_contact = attributes[:'reseller_contact']
+      end
+
+      if attributes.key?(:'registrant_contact')
+        self.registrant_contact = attributes[:'registrant_contact']
+      end
+
+      if attributes.key?(:'administrative_contact')
+        self.administrative_contact = attributes[:'administrative_contact']
+      end
+
+      if attributes.key?(:'technical_contact')
+        self.technical_contact = attributes[:'technical_contact']
+      end
+
+      if attributes.key?(:'billing_contact')
+        self.billing_contact = attributes[:'billing_contact']
+      end
+
+      if attributes.key?(:'eligibility_info')
+        self.eligibility_info = attributes[:'eligibility_info']
+      end
+
+      if attributes.key?(:'abuse_contact')
+        self.abuse_contact = attributes[:'abuse_contact']
+      end
+
+      if attributes.key?(:'name_servers')
+        if (value = attributes[:'name_servers']).is_a?(Array)
+          self.name_servers = value
+        end
+      end
+
+      if attributes.key?(:'domain_status')
+        if (value = attributes[:'domain_status']).is_a?(Array)
+          self.domain_status = value
+        end
+      end
+
+      if attributes.key?(:'whois_raw_domain')
+        self.whois_raw_domain = attributes[:'whois_raw_domain']
+      end
+
+      if attributes.key?(:'registry_data')
+        self.registry_data = attributes[:'registry_data']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -101,7 +265,27 @@ module WhoisFreaks
       self.class == o.class &&
           status == o.status &&
           domain_name == o.domain_name &&
-          error == o.error
+          error == o.error &&
+          query_time == o.query_time &&
+          whois_server == o.whois_server &&
+          domain_registered == o.domain_registered &&
+          secure_dns == o.secure_dns &&
+          domain_handle == o.domain_handle &&
+          create_date == o.create_date &&
+          update_date == o.update_date &&
+          expiry_date == o.expiry_date &&
+          domain_registrar == o.domain_registrar &&
+          reseller_contact == o.reseller_contact &&
+          registrant_contact == o.registrant_contact &&
+          administrative_contact == o.administrative_contact &&
+          technical_contact == o.technical_contact &&
+          billing_contact == o.billing_contact &&
+          eligibility_info == o.eligibility_info &&
+          abuse_contact == o.abuse_contact &&
+          name_servers == o.name_servers &&
+          domain_status == o.domain_status &&
+          whois_raw_domain == o.whois_raw_domain &&
+          registry_data == o.registry_data
     end
 
     # @see the `==` method
@@ -113,7 +297,7 @@ module WhoisFreaks
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status, domain_name, error].hash
+      [status, domain_name, error, query_time, whois_server, domain_registered, secure_dns, domain_handle, create_date, update_date, expiry_date, domain_registrar, reseller_contact, registrant_contact, administrative_contact, technical_contact, billing_contact, eligibility_info, abuse_contact, name_servers, domain_status, whois_raw_domain, registry_data].hash
     end
 
     # Builds the object from hash

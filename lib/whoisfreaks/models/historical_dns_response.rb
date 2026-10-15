@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -14,23 +14,22 @@ require 'date'
 require 'time'
 
 module WhoisFreaks
-  # Note: 'currenPage' spelling matches the API.
   class HistoricalDnsResponse
     attr_accessor :total_pages
 
-    attr_accessor :curren_page
+    attr_accessor :current_page
 
     attr_accessor :total_records
 
-    attr_accessor :historical_dns
+    attr_accessor :historical_dns_records
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'total_pages' => :'totalPages',
-        :'curren_page' => :'currenPage',
+        :'current_page' => :'currentPage',
         :'total_records' => :'totalRecords',
-        :'historical_dns' => :'historicalDns'
+        :'historical_dns_records' => :'historicalDnsRecords'
       }
     end
 
@@ -43,9 +42,9 @@ module WhoisFreaks
     def self.openapi_types
       {
         :'total_pages' => :'Integer',
-        :'curren_page' => :'Integer',
+        :'current_page' => :'Integer',
         :'total_records' => :'Integer',
-        :'historical_dns' => :'Array<DnsResponse>'
+        :'historical_dns_records' => :'Array<DnsResponse>'
       }
     end
 
@@ -74,17 +73,17 @@ module WhoisFreaks
         self.total_pages = attributes[:'total_pages']
       end
 
-      if attributes.key?(:'curren_page')
-        self.curren_page = attributes[:'curren_page']
+      if attributes.key?(:'current_page')
+        self.current_page = attributes[:'current_page']
       end
 
       if attributes.key?(:'total_records')
         self.total_records = attributes[:'total_records']
       end
 
-      if attributes.key?(:'historical_dns')
-        if (value = attributes[:'historical_dns']).is_a?(Array)
-          self.historical_dns = value
+      if attributes.key?(:'historical_dns_records')
+        if (value = attributes[:'historical_dns_records']).is_a?(Array)
+          self.historical_dns_records = value
         end
       end
     end
@@ -110,9 +109,9 @@ module WhoisFreaks
       return true if self.equal?(o)
       self.class == o.class &&
           total_pages == o.total_pages &&
-          curren_page == o.curren_page &&
+          current_page == o.current_page &&
           total_records == o.total_records &&
-          historical_dns == o.historical_dns
+          historical_dns_records == o.historical_dns_records
     end
 
     # @see the `==` method
@@ -124,7 +123,7 @@ module WhoisFreaks
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [total_pages, curren_page, total_records, historical_dns].hash
+      [total_pages, current_page, total_records, historical_dns_records].hash
     end
 
     # Builds the object from hash

@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -21,7 +21,7 @@ module WhoisFreaks
     end
     # Download the daily malware threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [File]
     def download_threat_feed_malware(opts = {})
       data, _status_code, _headers = download_threat_feed_malware_with_http_info(opts)
@@ -30,7 +30,7 @@ module WhoisFreaks
 
     # Download the daily malware threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_malware_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -46,7 +46,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -101,7 +101,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -134,7 +134,7 @@ module WhoisFreaks
 
     # Download the daily phishing threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [File]
     def download_threat_feed_phishing(opts = {})
       data, _status_code, _headers = download_threat_feed_phishing_with_http_info(opts)
@@ -143,7 +143,7 @@ module WhoisFreaks
 
     # Download the daily phishing threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_phishing_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -159,7 +159,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -214,7 +214,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -247,7 +247,7 @@ module WhoisFreaks
 
     # Download the daily spam threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [File]
     def download_threat_feed_spam(opts = {})
       data, _status_code, _headers = download_threat_feed_spam_with_http_info(opts)
@@ -256,7 +256,7 @@ module WhoisFreaks
 
     # Download the daily spam threat feed (CSV)
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :date Feed date (yyyy-MM-dd); defaults to latest available
+    # @option opts [String] :date Feed date (yyyy-MM-dd); omit for the full dump of the feed
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_spam_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -272,7 +272,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}
@@ -327,7 +327,7 @@ module WhoisFreaks
       # header parameters
       header_params = opts[:header_params] || {}
       # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream']) unless header_params['Accept']
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json']) unless header_params['Accept']
 
       # form parameters
       form_params = opts[:form_params] || {}

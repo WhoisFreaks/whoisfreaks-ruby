@@ -30,8 +30,8 @@ end
 
 api_instance = WhoisFreaks::TyposquattingApi.new
 opts = {
-  keyword: 'keyword_example', # String | 
-  pattern: 'pattern_example', # String | 
+  keyword: 'whoisfreaks', # String | 
+  pattern: 'whois*', # String | 
   page_token: 'page_token_example' # String | 
 }
 

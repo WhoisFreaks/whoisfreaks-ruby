@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -443,6 +443,42 @@ module WhoisFreaks
           }
         ],
         "DatabasesSubdomainsApi.db_subdomains_weekly": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_malware": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_malware_sample": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_phishing": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_phishing_sample": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_spam": [
+          {
+          url: "https://files.whoisfreaks.com",
+          description: "No description provided",
+          }
+        ],
+        "DatabasesThreatFeedApi.download_threat_feed_spam_sample": [
           {
           url: "https://files.whoisfreaks.com",
           description: "No description provided",

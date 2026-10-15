@@ -85,7 +85,7 @@ end
 
 IP Reputation Lookup
 
-Threat intel for IP — VPN, proxy, Tor, bots. 1 credit.
+Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
 
 ### Examples
 
@@ -101,7 +101,7 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::IPReputationApi.new
-ip = 'ip_example' # String | 
+ip = '8.8.8.8' # String | 
 
 begin
   # IP Reputation Lookup

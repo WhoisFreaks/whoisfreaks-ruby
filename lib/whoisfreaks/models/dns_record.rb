@@ -1,7 +1,7 @@
 =begin
 #WhoisFreaks API
 
-#Complete WhoisFreaks API — WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
+#Complete WhoisFreaks API: WHOIS, DNS, SSL, Geolocation, Typosquatting, IP Intelligence, Domain Reputation, and bulk database downloads.  ## Authentication All requests require an `apiKey` query parameter.  ## Resources - Docs: https://whoisfreaks.com/documentation - Billing: https://billing.whoisfreaks.com - Support: support@whoisfreaks.com 
 
 The version of the OpenAPI document: 1.0.0
 Contact: support@whoisfreaks.com
@@ -16,11 +16,23 @@ require 'time'
 module WhoisFreaks
   # Union of all DNS record variants (A/AAAA/MX/NS/CNAME/PTR/TXT/SPF/SOA).
   class DnsRecord
+    # Numeric DNS record type: 1 A, 2 NS, 5 CNAME, 6 SOA, 12 PTR, 15 MX, 16 TXT, 28 AAAA, 99 SPF.
     attr_accessor :type
+
+    # Record type name, e.g. A, MX, TXT
+    attr_accessor :dns_type
 
     attr_accessor :name
 
     attr_accessor :ttl
+
+    # The record in zone-file format
+    attr_accessor :raw_text
+
+    attr_accessor :r_rset_type
+
+    # Target host for NS, CNAME and PTR records
+    attr_accessor :single_name
 
     attr_accessor :address
 
@@ -36,6 +48,7 @@ module WhoisFreaks
 
     attr_accessor :admin
 
+    # SOA serial; values above 2^31 are common, so it is 64-bit
     attr_accessor :serial
 
     attr_accessor :refresh
@@ -50,8 +63,12 @@ module WhoisFreaks
     def self.attribute_map
       {
         :'type' => :'type',
+        :'dns_type' => :'dnsType',
         :'name' => :'name',
         :'ttl' => :'ttl',
+        :'raw_text' => :'rawText',
+        :'r_rset_type' => :'rRsetType',
+        :'single_name' => :'singleName',
         :'address' => :'address',
         :'priority' => :'priority',
         :'exchange' => :'exchange',
@@ -75,9 +92,13 @@ module WhoisFreaks
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'type' => :'String',
+        :'type' => :'Integer',
+        :'dns_type' => :'String',
         :'name' => :'String',
         :'ttl' => :'Integer',
+        :'raw_text' => :'String',
+        :'r_rset_type' => :'Integer',
+        :'single_name' => :'String',
         :'address' => :'String',
         :'priority' => :'Integer',
         :'exchange' => :'String',
@@ -118,12 +139,28 @@ module WhoisFreaks
         self.type = attributes[:'type']
       end
 
+      if attributes.key?(:'dns_type')
+        self.dns_type = attributes[:'dns_type']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
 
       if attributes.key?(:'ttl')
         self.ttl = attributes[:'ttl']
+      end
+
+      if attributes.key?(:'raw_text')
+        self.raw_text = attributes[:'raw_text']
+      end
+
+      if attributes.key?(:'r_rset_type')
+        self.r_rset_type = attributes[:'r_rset_type']
+      end
+
+      if attributes.key?(:'single_name')
+        self.single_name = attributes[:'single_name']
       end
 
       if attributes.key?(:'address')
@@ -198,8 +235,12 @@ module WhoisFreaks
       return true if self.equal?(o)
       self.class == o.class &&
           type == o.type &&
+          dns_type == o.dns_type &&
           name == o.name &&
           ttl == o.ttl &&
+          raw_text == o.raw_text &&
+          r_rset_type == o.r_rset_type &&
+          single_name == o.single_name &&
           address == o.address &&
           priority == o.priority &&
           exchange == o.exchange &&
@@ -223,7 +264,7 @@ module WhoisFreaks
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [type, name, ttl, address, priority, exchange, target, strings, host, admin, serial, refresh, _retry, expire, minimum].hash
+      [type, dns_type, name, ttl, raw_text, r_rset_type, single_name, address, priority, exchange, target, strings, host, admin, serial, refresh, _retry, expire, minimum].hash
     end
 
     # Builds the object from hash

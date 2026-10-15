@@ -91,6 +91,8 @@ end
 
 Historical WHOIS records for a domain
 
+Every WHOIS record captured for the domain since 1986, in one response (no pagination). Cost 2 credits.
+
 ### Examples
 
 ```ruby
@@ -105,9 +107,8 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::WHOISApi.new
-domain_name = 'domain_name_example' # String | Domain to fetch historical WHOIS records for
+domain_name = 'whoisfreaks.com' # String | Domain to fetch historical WHOIS records for
 opts = {
-  page: 56, # Integer | Page number
   format: 'json' # String | 
 }
 
@@ -143,7 +144,6 @@ end
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **domain_name** | **String** | Domain to fetch historical WHOIS records for |  |
-| **page** | **Integer** | Page number | [optional] |
 | **format** | **String** |  | [optional] |
 
 ### Return type
@@ -255,9 +255,9 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::WHOISApi.new
-keyword = 'keyword_example' # String | Keyword to search across WHOIS records
+keyword = 'whoisfreaks' # String | Keyword to search across WHOIS records
 opts = {
-  page: 56, # Integer | Page number
+  page: 1, # Integer | Page number
   format: 'json' # String | 
 }
 
