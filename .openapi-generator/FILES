@@ -26,6 +26,7 @@ docs/BulkWhoisResponse.md
 docs/ContactDetail.md
 docs/ContactDetailsApi.md
 docs/ContactDetailsResponse.md
+docs/ContactV3.md
 docs/CountryMetadata.md
 docs/Currency.md
 docs/DNSApi.md
@@ -56,6 +57,7 @@ docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
 docs/EligibilityInfo.md
+docs/EligibilityInfoV3.md
 docs/ErrorResponse.md
 docs/EvidenceSummary.md
 docs/GeoAsn.md
@@ -79,6 +81,7 @@ docs/NewlyStatus.md
 docs/PersonalInformation.md
 docs/PivotMatch.md
 docs/RegistrarInformation.md
+docs/RegistrarInformationV3.md
 docs/RegistryData.md
 docs/RelatedIoc.md
 docs/ReputationIndicators.md
@@ -86,10 +89,13 @@ docs/ReputationIntelligence.md
 docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
+docs/ResellerContactV3.md
 docs/ReverseDnsResponse.md
 docs/ReverseDnsResponseV22.md
 docs/ReverseDnsResponseV23.md
+docs/ReverseWhoisCountResponse.md
 docs/ReverseWhoisResponse.md
+docs/ReverseWhoisV3Response.md
 docs/RiskCategory.md
 docs/Route.md
 docs/SSLApi.md
@@ -110,6 +116,7 @@ docs/SslCertificatePolicy.md
 docs/SslExtensionsInfo.md
 docs/SslPublicKeyInfo.md
 docs/SslResponse.md
+docs/SslResponseV2.md
 docs/SslUnitInfo.md
 docs/Subdomain.md
 docs/SubdomainsApi.md
@@ -128,6 +135,7 @@ docs/WhoisHistoricalItem.md
 docs/WhoisHistoricalResponse.md
 docs/WhoisOrganization.md
 docs/WhoisPerson.md
+docs/WhoisRecordV3.md
 docs/WhoisResponse.md
 docs/WhoisRole.md
 git_push.sh
@@ -176,6 +184,7 @@ lib/whoisfreaks/models/bulk_whois_request.rb
 lib/whoisfreaks/models/bulk_whois_response.rb
 lib/whoisfreaks/models/contact_detail.rb
 lib/whoisfreaks/models/contact_details_response.rb
+lib/whoisfreaks/models/contact_v3.rb
 lib/whoisfreaks/models/country_metadata.rb
 lib/whoisfreaks/models/currency.rb
 lib/whoisfreaks/models/database_file_status.rb
@@ -192,6 +201,7 @@ lib/whoisfreaks/models/domain_availability_response.rb
 lib/whoisfreaks/models/domain_reputation_input.rb
 lib/whoisfreaks/models/domain_reputation_response.rb
 lib/whoisfreaks/models/eligibility_info.rb
+lib/whoisfreaks/models/eligibility_info_v3.rb
 lib/whoisfreaks/models/error_response.rb
 lib/whoisfreaks/models/evidence_summary.rb
 lib/whoisfreaks/models/geo_asn.rb
@@ -212,6 +222,7 @@ lib/whoisfreaks/models/newly_status.rb
 lib/whoisfreaks/models/personal_information.rb
 lib/whoisfreaks/models/pivot_match.rb
 lib/whoisfreaks/models/registrar_information.rb
+lib/whoisfreaks/models/registrar_information_v3.rb
 lib/whoisfreaks/models/registry_data.rb
 lib/whoisfreaks/models/related_ioc.rb
 lib/whoisfreaks/models/reputation_indicators.rb
@@ -219,10 +230,13 @@ lib/whoisfreaks/models/reputation_intelligence.rb
 lib/whoisfreaks/models/reputation_signal.rb
 lib/whoisfreaks/models/reputation_signals.rb
 lib/whoisfreaks/models/reseller_contact.rb
+lib/whoisfreaks/models/reseller_contact_v3.rb
 lib/whoisfreaks/models/reverse_dns_response.rb
 lib/whoisfreaks/models/reverse_dns_response_v22.rb
 lib/whoisfreaks/models/reverse_dns_response_v23.rb
+lib/whoisfreaks/models/reverse_whois_count_response.rb
 lib/whoisfreaks/models/reverse_whois_response.rb
+lib/whoisfreaks/models/reverse_whois_v3_response.rb
 lib/whoisfreaks/models/risk_category.rb
 lib/whoisfreaks/models/route.rb
 lib/whoisfreaks/models/signup_fraud_domain.rb
@@ -241,6 +255,7 @@ lib/whoisfreaks/models/ssl_certificate_policy.rb
 lib/whoisfreaks/models/ssl_extensions_info.rb
 lib/whoisfreaks/models/ssl_public_key_info.rb
 lib/whoisfreaks/models/ssl_response.rb
+lib/whoisfreaks/models/ssl_response_v2.rb
 lib/whoisfreaks/models/ssl_unit_info.rb
 lib/whoisfreaks/models/subdomain.rb
 lib/whoisfreaks/models/subdomains_response.rb
@@ -256,6 +271,7 @@ lib/whoisfreaks/models/whois_historical_item.rb
 lib/whoisfreaks/models/whois_historical_response.rb
 lib/whoisfreaks/models/whois_organization.rb
 lib/whoisfreaks/models/whois_person.rb
+lib/whoisfreaks/models/whois_record_v3.rb
 lib/whoisfreaks/models/whois_response.rb
 lib/whoisfreaks/models/whois_role.rb
 lib/whoisfreaks/version.rb
@@ -300,6 +316,7 @@ spec/models/bulk_whois_request_spec.rb
 spec/models/bulk_whois_response_spec.rb
 spec/models/contact_detail_spec.rb
 spec/models/contact_details_response_spec.rb
+spec/models/contact_v3_spec.rb
 spec/models/country_metadata_spec.rb
 spec/models/currency_spec.rb
 spec/models/database_file_status_spec.rb
@@ -316,6 +333,7 @@ spec/models/domain_availability_response_spec.rb
 spec/models/domain_reputation_input_spec.rb
 spec/models/domain_reputation_response_spec.rb
 spec/models/eligibility_info_spec.rb
+spec/models/eligibility_info_v3_spec.rb
 spec/models/error_response_spec.rb
 spec/models/evidence_summary_spec.rb
 spec/models/geo_asn_spec.rb
@@ -336,6 +354,7 @@ spec/models/newly_status_spec.rb
 spec/models/personal_information_spec.rb
 spec/models/pivot_match_spec.rb
 spec/models/registrar_information_spec.rb
+spec/models/registrar_information_v3_spec.rb
 spec/models/registry_data_spec.rb
 spec/models/related_ioc_spec.rb
 spec/models/reputation_indicators_spec.rb
@@ -343,10 +362,13 @@ spec/models/reputation_intelligence_spec.rb
 spec/models/reputation_signal_spec.rb
 spec/models/reputation_signals_spec.rb
 spec/models/reseller_contact_spec.rb
+spec/models/reseller_contact_v3_spec.rb
 spec/models/reverse_dns_response_spec.rb
 spec/models/reverse_dns_response_v22_spec.rb
 spec/models/reverse_dns_response_v23_spec.rb
+spec/models/reverse_whois_count_response_spec.rb
 spec/models/reverse_whois_response_spec.rb
+spec/models/reverse_whois_v3_response_spec.rb
 spec/models/risk_category_spec.rb
 spec/models/route_spec.rb
 spec/models/signup_fraud_domain_reputation_pivot_matches_inner_spec.rb
@@ -365,6 +387,7 @@ spec/models/ssl_certificate_spec.rb
 spec/models/ssl_extensions_info_spec.rb
 spec/models/ssl_public_key_info_spec.rb
 spec/models/ssl_response_spec.rb
+spec/models/ssl_response_v2_spec.rb
 spec/models/ssl_unit_info_spec.rb
 spec/models/subdomain_spec.rb
 spec/models/subdomains_response_spec.rb
@@ -380,6 +403,7 @@ spec/models/whois_historical_item_spec.rb
 spec/models/whois_historical_response_spec.rb
 spec/models/whois_organization_spec.rb
 spec/models/whois_person_spec.rb
+spec/models/whois_record_v3_spec.rb
 spec/models/whois_response_spec.rb
 spec/models/whois_role_spec.rb
 spec/spec_helper.rb

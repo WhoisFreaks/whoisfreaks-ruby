@@ -324,5 +324,171 @@ module WhoisFreaks
       end
       return data, status_code, headers
     end
+
+    # Count reverse WHOIS matches
+    # Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
+    # @option opts [String] :email Email address in the WHOIS record, matched exactly or with * as a wildcard.
+    # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (default to 'default')
+    # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
+    # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (default to 'registrant')
+    # @option opts [String] :format  (default to 'json')
+    # @return [ReverseWhoisCountResponse]
+    def whois_reverse_count(opts = {})
+      data, _status_code, _headers = whois_reverse_count_with_http_info(opts)
+      data
+    end
+
+    # Count reverse WHOIS matches
+    # Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
+    # @option opts [String] :email Email address in the WHOIS record, matched exactly or with * as a wildcard.
+    # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only. (default to 'default')
+    # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
+    # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini. (default to 'registrant')
+    # @option opts [String] :format  (default to 'json')
+    # @return [Array<(ReverseWhoisCountResponse, Integer, Hash)>] ReverseWhoisCountResponse data, response status code and response headers
+    def whois_reverse_count_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WHOISApi.whois_reverse_count ...'
+      end
+      allowable_values = ["default", "mini"]
+      if @api_client.config.client_side_validation && opts[:'mode'] && !allowable_values.include?(opts[:'mode'])
+        fail ArgumentError, "invalid value for \"mode\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["json", "xml"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v2.0/whois/reverse/count'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'keyword'] = opts[:'keyword'] if !opts[:'keyword'].nil?
+      query_params[:'email'] = opts[:'email'] if !opts[:'email'].nil?
+      query_params[:'owner'] = opts[:'owner'] if !opts[:'owner'].nil?
+      query_params[:'company'] = opts[:'company'] if !opts[:'company'].nil?
+      query_params[:'mode'] = opts[:'mode'] if !opts[:'mode'].nil?
+      query_params[:'exact'] = opts[:'exact'] if !opts[:'exact'].nil?
+      query_params[:'includes'] = opts[:'includes'] if !opts[:'includes'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReverseWhoisCountResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"WHOISApi.whois_reverse_count",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WHOISApi#whois_reverse_count\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reverse WHOIS lookup by email (v3.0)
+    # Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+    # @param email [String] Email address to search for, matched exactly or with * as a wildcard.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (default to 'registrant')
+    # @option opts [String] :page_token nextPageToken from the previous response. Leave out for the first page.
+    # @option opts [String] :format  (default to 'json')
+    # @return [ReverseWhoisV3Response]
+    def whois_reverse_v3(email, opts = {})
+      data, _status_code, _headers = whois_reverse_v3_with_http_info(email, opts)
+      data
+    end
+
+    # Reverse WHOIS lookup by email (v3.0)
+    # Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+    # @param email [String] Email address to search for, matched exactly or with * as a wildcard.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. (default to 'registrant')
+    # @option opts [String] :page_token nextPageToken from the previous response. Leave out for the first page.
+    # @option opts [String] :format  (default to 'json')
+    # @return [Array<(ReverseWhoisV3Response, Integer, Hash)>] ReverseWhoisV3Response data, response status code and response headers
+    def whois_reverse_v3_with_http_info(email, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: WHOISApi.whois_reverse_v3 ...'
+      end
+      # verify the required parameter 'email' is set
+      if @api_client.config.client_side_validation && email.nil?
+        fail ArgumentError, "Missing the required parameter 'email' when calling WHOISApi.whois_reverse_v3"
+      end
+      allowable_values = ["json", "xml"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v3.0/whois/reverse'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'email'] = email
+      query_params[:'includes'] = opts[:'includes'] if !opts[:'includes'].nil?
+      query_params[:'pageToken'] = opts[:'page_token'] if !opts[:'page_token'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReverseWhoisV3Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"WHOISApi.whois_reverse_v3",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: WHOISApi#whois_reverse_v3\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

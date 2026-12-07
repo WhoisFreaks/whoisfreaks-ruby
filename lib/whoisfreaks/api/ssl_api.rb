@@ -95,5 +95,82 @@ module WhoisFreaks
       end
       return data, status_code, headers
     end
+
+    # SSL certificate lookup (v2.0)
+    # Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain's IP address. 1 credit per certificate returned, or 0.5 per certificate with chain=true.
+    # @param domain_name [String] Domain to fetch the certificates for
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :chain Set true to include the full certificate chain, up to the root. (default to false)
+    # @option opts [Boolean] :ssl_raw Set true to include the raw PEM text of the certificates. (default to false)
+    # @option opts [String] :format  (default to 'json')
+    # @return [SslResponseV2]
+    def ssl_lookup_v2(domain_name, opts = {})
+      data, _status_code, _headers = ssl_lookup_v2_with_http_info(domain_name, opts)
+      data
+    end
+
+    # SSL certificate lookup (v2.0)
+    # Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+    # @param domain_name [String] Domain to fetch the certificates for
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :chain Set true to include the full certificate chain, up to the root. (default to false)
+    # @option opts [Boolean] :ssl_raw Set true to include the raw PEM text of the certificates. (default to false)
+    # @option opts [String] :format  (default to 'json')
+    # @return [Array<(SslResponseV2, Integer, Hash)>] SslResponseV2 data, response status code and response headers
+    def ssl_lookup_v2_with_http_info(domain_name, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SSLApi.ssl_lookup_v2 ...'
+      end
+      # verify the required parameter 'domain_name' is set
+      if @api_client.config.client_side_validation && domain_name.nil?
+        fail ArgumentError, "Missing the required parameter 'domain_name' when calling SSLApi.ssl_lookup_v2"
+      end
+      allowable_values = ["json", "xml"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v2.0/ssl/live'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'domainName'] = domain_name
+      query_params[:'chain'] = opts[:'chain'] if !opts[:'chain'].nil?
+      query_params[:'sslRaw'] = opts[:'ssl_raw'] if !opts[:'ssl_raw'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'SslResponseV2'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"SSLApi.ssl_lookup_v2",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SSLApi#ssl_lookup_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

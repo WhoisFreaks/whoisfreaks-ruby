@@ -47,4 +47,19 @@ describe 'SSLApi' do
     end
   end
 
+  # unit tests for ssl_lookup_v2
+  # SSL certificate lookup (v2.0)
+  # Real-time SSL certificates for a domain, fetched both with SNI and without SNI from the domain&#39;s IP address. 1 credit per certificate returned, or 0.5 per certificate with chain&#x3D;true.
+  # @param domain_name Domain to fetch the certificates for
+  # @param [Hash] opts the optional parameters
+  # @option opts [Boolean] :chain Set true to include the full certificate chain, up to the root.
+  # @option opts [Boolean] :ssl_raw Set true to include the raw PEM text of the certificates.
+  # @option opts [String] :format 
+  # @return [SslResponseV2]
+  describe 'ssl_lookup_v2 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
 end

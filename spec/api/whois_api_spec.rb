@@ -90,4 +90,38 @@ describe 'WHOISApi' do
     end
   end
 
+  # unit tests for whois_reverse_count
+  # Count reverse WHOIS matches
+  # Count the domains a reverse WHOIS search by keyword, email, owner or company would return, without fetching them. Pass exactly one of keyword, email, owner or company. Above 500,000 matches the count is an estimate. 5 credits per call.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
+  # @option opts [String] :email Email address in the WHOIS record, matched exactly or with * as a wildcard.
+  # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+  # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+  # @option opts [String] :mode Count with the same matching as the default or mini reverse WHOIS mode. In mini mode an email search looks in the registrant contact only.
+  # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false.
+  # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant. Not available with mode&#x3D;mini.
+  # @option opts [String] :format 
+  # @return [ReverseWhoisCountResponse]
+  describe 'whois_reverse_count test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for whois_reverse_v3
+  # Reverse WHOIS lookup by email (v3.0)
+  # Find every domain whose WHOIS contacts carry an email address, from the search index. Results come 50 domains per page; pass nextPageToken from one response as pageToken to get the next page. totalRecords is approximate. 5 credits per page.
+  # @param email Email address to search for, matched exactly or with * as a wildcard.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :includes Contact types an email search looks in: a comma-separated list of registrant, technical, admin and billing, or all. Defaults to registrant.
+  # @option opts [String] :page_token nextPageToken from the previous response. Leave out for the first page.
+  # @option opts [String] :format 
+  # @return [ReverseWhoisV3Response]
+  describe 'whois_reverse_v3 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
 end
