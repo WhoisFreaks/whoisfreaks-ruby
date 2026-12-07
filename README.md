@@ -62,7 +62,7 @@ gem install whoisfreaks
 Or add it to your Gemfile:
 
 ```ruby
-gem "whoisfreaks", "~> 0.24.0"
+gem "whoisfreaks", "~> 0.25.0"
 ```
 
 ## Get an API key
