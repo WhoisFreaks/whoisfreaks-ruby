@@ -8,4 +8,4 @@ script:
   - bundle install --path vendor/bundle
   - bundle exec rspec
   - gem build whoisfreaks.gemspec
-  - gem install ./whoisfreaks-0.25.0.gem
+  - gem install ./whoisfreaks-0.25.1.gem
