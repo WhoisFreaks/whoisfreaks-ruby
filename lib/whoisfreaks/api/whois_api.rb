@@ -236,43 +236,60 @@ module WhoisFreaks
       return data, status_code, headers
     end
 
-    # Reverse WHOIS lookup by keyword
-    # @param keyword [String] Keyword to search across WHOIS records
+    # Reverse WHOIS lookup by keyword, email, owner or company
+    # Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
     # @option opts [Integer] :page Page number
     # @option opts [String] :format 
+    # @option opts [String] :email Email address in the WHOIS record, matched exactly or as a regex.
+    # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (default to 'default')
+    # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
     # @return [ReverseWhoisResponse]
-    def whois_reverse(keyword, opts = {})
-      data, _status_code, _headers = whois_reverse_with_http_info(keyword, opts)
+    def whois_reverse(opts = {})
+      data, _status_code, _headers = whois_reverse_with_http_info(opts)
       data
     end
 
-    # Reverse WHOIS lookup by keyword
-    # @param keyword [String] Keyword to search across WHOIS records
+    # Reverse WHOIS lookup by keyword, email, owner or company
+    # Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
     # @option opts [Integer] :page Page number
     # @option opts [String] :format 
+    # @option opts [String] :email Email address in the WHOIS record, matched exactly or as a regex.
+    # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+    # @option opts [String] :mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. (default to 'default')
+    # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false. (default to false)
     # @return [Array<(ReverseWhoisResponse, Integer, Hash)>] ReverseWhoisResponse data, response status code and response headers
-    def whois_reverse_with_http_info(keyword, opts = {})
+    def whois_reverse_with_http_info(opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: WHOISApi.whois_reverse ...'
-      end
-      # verify the required parameter 'keyword' is set
-      if @api_client.config.client_side_validation && keyword.nil?
-        fail ArgumentError, "Missing the required parameter 'keyword' when calling WHOISApi.whois_reverse"
       end
       allowable_values = ["json", "xml"]
       if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
         fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["default", "mini"]
+      if @api_client.config.client_side_validation && opts[:'mode'] && !allowable_values.include?(opts[:'mode'])
+        fail ArgumentError, "invalid value for \"mode\", must be one of #{allowable_values}"
       end
       # resource path
       local_var_path = '/v2.0/whois/reverse'
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'keyword'] = keyword
+      query_params[:'keyword'] = opts[:'keyword'] if !opts[:'keyword'].nil?
       query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
       query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+      query_params[:'email'] = opts[:'email'] if !opts[:'email'].nil?
+      query_params[:'owner'] = opts[:'owner'] if !opts[:'owner'].nil?
+      query_params[:'company'] = opts[:'company'] if !opts[:'company'].nil?
+      query_params[:'mode'] = opts[:'mode'] if !opts[:'mode'].nil?
+      query_params[:'exact'] = opts[:'exact'] if !opts[:'exact'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

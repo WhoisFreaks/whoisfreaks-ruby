@@ -62,7 +62,7 @@ gem install whoisfreaks
 Or add it to your Gemfile:
 
 ```ruby
-gem "whoisfreaks", "~> 0.25.1"
+gem "whoisfreaks", "~> 0.26.0"
 ```
 
 ## Get an API key
@@ -142,7 +142,7 @@ history = whois.whois_history("whoisfreaks.com")
 Find every domain registered with a keyword, such as a company name or registrant email, across 4.5B+ WHOIS records.
 
 ```ruby
-matches = whois.whois_reverse("whoisfreaks", page: 1)
+matches = whois.whois_reverse(keyword: "whoisfreaks", page: 1)
 ```
 
 ## DNS lookup
@@ -242,6 +242,18 @@ All URIs are relative to `https://api.whoisfreaks.com`. Each method links to its
 ### Database downloads
 
 WHOIS, DNS, subdomain, IP, newly registered, expiring and dropped domain databases, plus the phishing, malware and spam threat feeds, are available through the `Databases*` classes. See the [full method list](docs/) for every download and status endpoint.
+
+A download is written to a `Tempfile` as it arrives, and the call returns that `Tempfile`. To write it to your own file or IO instead, wrap the call in `WhoisFreaks::ApiClient.stream_to`:
+
+```ruby
+db = WhoisFreaks::DatabasesWHOISApi.new
+
+File.open("whois-daily.csv", "wb") do |file|
+  WhoisFreaks::ApiClient.stream_to(file) { db.db_whois_daily }
+end
+```
+
+API errors still raise `WhoisFreaks::ApiError`, with the error body in `response_body`.
 
 ## Requirements
 

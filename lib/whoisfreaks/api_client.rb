@@ -45,16 +45,54 @@ module WhoisFreaks
       @@default ||= ApiClient.new
     end
 
+    def self.stream_to(io)
+      previous = Thread.current[:whoisfreaks_stream_to]
+      Thread.current[:whoisfreaks_stream_to] = [io]
+      yield
+      io
+    ensure
+      Thread.current[:whoisfreaks_stream_to] = previous
+    end
+
+    class DownloadSink
+      attr_reader :target, :error_body
+
+      def initialize(target, owned = false)
+        @target = target
+        @owned = owned
+        @error_body = nil
+      end
+
+      def call(chunk, _received_bytes, env = nil)
+        if env && env.status && !(200..299).cover?(env.status)
+          (@error_body ||= +'') << chunk
+        else
+          @target << chunk
+        end
+      end
+
+      def discard
+        @target.close! if @owned && @target.is_a?(Tempfile)
+      end
+    end
+
     # Call an API with given options.
     #
     # @return [Array<(Object, Integer, Hash)>] an array of 3 elements:
     #   the data deserialized from response body (could be nil), response status code and response headers.
     def call_api(http_method, path, opts = {})
       stream = nil
+      stream_target = Thread.current[:whoisfreaks_stream_to]
+      stream_io = stream_target && stream_target.shift
       begin
         response = connection(opts).public_send(http_method.to_sym.downcase) do |req|
           request = build_request(http_method, path, req, opts)
-          stream = download_file(request) if opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
+          if stream_io
+            stream = DownloadSink.new(stream_io)
+            request.options.on_data = stream.method(:call).to_proc
+          elsif opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
+            stream = download_file(request)
+          end
         end
 
         if config.debugging
@@ -67,9 +105,10 @@ module WhoisFreaks
             fail ApiError.new(code: 0,
                               message: response.return_message)
           else
+            stream.discard if stream
             fail ApiError.new(code: response.status,
                               response_headers: response.headers,
-                              response_body: response.body),
+                              response_body: (stream && stream.error_body) || response.body),
                  response.reason_phrase
           end
         end
@@ -79,7 +118,9 @@ module WhoisFreaks
         fail ApiError.new('Connection failed')
       end
 
-      if opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
+      if stream_io
+        data = nil
+      elsif opts[:return_type] == 'File' || opts[:return_type] == 'Binary'
         data = deserialize_file(response, stream)
       elsif opts[:return_type]
         data = deserialize(response, opts[:return_type])
@@ -158,27 +199,30 @@ module WhoisFreaks
     end
 
     def download_file(request)
-      stream = []
-
-      # handle streaming Responses
-      request.options.on_data = Proc.new do |chunk, overall_received_bytes|
-        stream << chunk
-      end
-
-      stream
+      target = @config.return_binary_data == true ? [] : Tempfile.open('download-', @config.temp_folder_path, binmode: true)
+      sink = DownloadSink.new(target, true)
+      request.options.on_data = sink.method(:call).to_proc
+      sink
     end
 
-    def deserialize_file(response, stream)
+    def deserialize_file(response, sink)
       body     = response.body
       encoding = body.encoding
+      raw = sink.target
 
-      # reconstruct content
-      content = stream.join
-      content = content.unpack('m').join if response.headers['Content-Transfer-Encoding'] == 'binary'
-      content = content.force_encoding(encoding)
+      if raw.is_a?(Tempfile)
+        raw.close
+        if response.headers['Content-Transfer-Encoding'] == 'binary'
+          File.binwrite(raw.path, File.binread(raw.path).unpack('m').join)
+        end
+      else
+        content = raw.join
+        content = content.unpack('m').join if response.headers['Content-Transfer-Encoding'] == 'binary'
+        content = content.force_encoding(encoding)
 
-      # return byte stream
-      return content if @config.return_binary_data == true
+        # return byte stream
+        return content if @config.return_binary_data == true
+      end
 
       # return file instead of binary data
       content_disposition = response.headers['Content-Disposition']
@@ -191,8 +235,14 @@ module WhoisFreaks
       prefix = prefix + '-' unless prefix.end_with?('-')
 
       tempfile = Tempfile.open(prefix, @config.temp_folder_path, encoding: encoding)
-      tempfile.write(content)
-      tempfile.close
+      if raw.is_a?(Tempfile)
+        tempfile.close
+        File.rename(raw.path, tempfile.path)
+        raw.unlink
+      else
+        tempfile.write(content)
+        tempfile.close
+      end
 
       config.logger.info "Temp file written to #{tempfile.path}, please copy the file to a proper folder "\
                           "with e.g. `FileUtils.cp(tempfile.path, '/new/file/path')` otherwise the temp file "\

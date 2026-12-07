@@ -7,7 +7,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | [**bulk_whois**](WHOISApi.md#bulk_whois) | **POST** /v2.0/bulkwhois/live | Bulk WHOIS Lookup |
 | [**whois_history**](WHOISApi.md#whois_history) | **GET** /v2.0/whois/history | Historical WHOIS records for a domain |
 | [**whois_live**](WHOISApi.md#whois_live) | **GET** /v2.0/whois/live | Live WHOIS Lookup |
-| [**whois_reverse**](WHOISApi.md#whois_reverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword |
+| [**whois_reverse**](WHOISApi.md#whois_reverse) | **GET** /v2.0/whois/reverse | Reverse WHOIS lookup by keyword, email, owner or company |
 
 
 ## bulk_whois
@@ -237,9 +237,11 @@ end
 
 ## whois_reverse
 
-> <ReverseWhoisResponse> whois_reverse(keyword, opts)
+> <ReverseWhoisResponse> whois_reverse(opts)
 
-Reverse WHOIS lookup by keyword
+Reverse WHOIS lookup by keyword, email, owner or company
+
+Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
 
 ### Examples
 
@@ -255,15 +257,20 @@ WhoisFreaks.configure do |config|
 end
 
 api_instance = WhoisFreaks::WHOISApi.new
-keyword = 'whoisfreaks' # String | Keyword to search across WHOIS records
 opts = {
+  keyword: 'whoisfreaks', # String | Domain keyword to search for. Matches every domain that contains it unless exact is true.
   page: 1, # Integer | Page number
-  format: 'json' # String | 
+  format: 'json', # String | 
+  email: 'email_example', # String | Email address in the WHOIS record, matched exactly or as a regex.
+  owner: 'owner_example', # String | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+  company: 'company_example', # String | Company name in the WHOIS record. Matched as a phrase unless exact is true.
+  mode: 'default', # String | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant's name, email and company_name.
+  exact: true # Boolean | Set true to match keyword, owner or company exactly. Defaults to false.
 }
 
 begin
-  # Reverse WHOIS lookup by keyword
-  result = api_instance.whois_reverse(keyword, opts)
+  # Reverse WHOIS lookup by keyword, email, owner or company
+  result = api_instance.whois_reverse(opts)
   p result
 rescue WhoisFreaks::ApiError => e
   puts "Error when calling WHOISApi->whois_reverse: #{e}"
@@ -274,12 +281,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<ReverseWhoisResponse>, Integer, Hash)> whois_reverse_with_http_info(keyword, opts)
+> <Array(<ReverseWhoisResponse>, Integer, Hash)> whois_reverse_with_http_info(opts)
 
 ```ruby
 begin
-  # Reverse WHOIS lookup by keyword
-  data, status_code, headers = api_instance.whois_reverse_with_http_info(keyword, opts)
+  # Reverse WHOIS lookup by keyword, email, owner or company
+  data, status_code, headers = api_instance.whois_reverse_with_http_info(opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <ReverseWhoisResponse>
@@ -292,9 +299,14 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **keyword** | **String** | Keyword to search across WHOIS records |  |
+| **keyword** | **String** | Domain keyword to search for. Matches every domain that contains it unless exact is true. | [optional] |
 | **page** | **Integer** | Page number | [optional] |
 | **format** | **String** |  | [optional] |
+| **email** | **String** | Email address in the WHOIS record, matched exactly or as a regex. | [optional] |
+| **owner** | **String** | Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **company** | **String** | Company name in the WHOIS record. Matched as a phrase unless exact is true. | [optional] |
+| **mode** | **String** | default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name. | [optional][default to &#39;default&#39;] |
+| **exact** | **Boolean** | Set true to match keyword, owner or company exactly. Defaults to false. | [optional][default to false] |
 
 ### Return type
 

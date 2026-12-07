@@ -19,6 +19,99 @@ module WhoisFreaks
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Subdomain Typosquatting Lookup
+    # Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+    # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+    # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+    # @option opts [Integer] :fetch_size Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (default to 100)
+    # @return [TyposquatSubdomainsResponse]
+    def subdomain_typosquatting(opts = {})
+      data, _status_code, _headers = subdomain_typosquatting_with_http_info(opts)
+      data
+    end
+
+    # Subdomain Typosquatting Lookup
+    # Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+    # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+    # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+    # @option opts [Integer] :fetch_size Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000. (default to 100)
+    # @return [Array<(TyposquatSubdomainsResponse, Integer, Hash)>] TyposquatSubdomainsResponse data, response status code and response headers
+    def subdomain_typosquatting_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TyposquattingApi.subdomain_typosquatting ...'
+      end
+      if @api_client.config.client_side_validation && !opts[:'keyword'].nil? && opts[:'keyword'].to_s.length > 63
+        fail ArgumentError, 'invalid value for "opts[:"keyword"]" when calling TyposquattingApi.subdomain_typosquatting, the character length must be smaller than or equal to 63.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'keyword'].nil? && opts[:'keyword'].to_s.length < 3
+        fail ArgumentError, 'invalid value for "opts[:"keyword"]" when calling TyposquattingApi.subdomain_typosquatting, the character length must be great than or equal to 3.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'pattern'].nil? && opts[:'pattern'].to_s.length > 63
+        fail ArgumentError, 'invalid value for "opts[:"pattern"]" when calling TyposquattingApi.subdomain_typosquatting, the character length must be smaller than or equal to 63.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'pattern'].nil? && opts[:'pattern'].to_s.length < 5
+        fail ArgumentError, 'invalid value for "opts[:"pattern"]" when calling TyposquattingApi.subdomain_typosquatting, the character length must be great than or equal to 5.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'fetch_size'].nil? && opts[:'fetch_size'] > 10000
+        fail ArgumentError, 'invalid value for "opts[:"fetch_size"]" when calling TyposquattingApi.subdomain_typosquatting, must be smaller than or equal to 10000.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'fetch_size'].nil? && opts[:'fetch_size'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"fetch_size"]" when calling TyposquattingApi.subdomain_typosquatting, must be greater than or equal to 0.'
+      end
+
+      # resource path
+      local_var_path = '/v3.0/subdomains/typos'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'keyword'] = opts[:'keyword'] if !opts[:'keyword'].nil?
+      query_params[:'pattern'] = opts[:'pattern'] if !opts[:'pattern'].nil?
+      query_params[:'pageToken'] = opts[:'page_token'] if !opts[:'page_token'].nil?
+      query_params[:'fetch_size'] = opts[:'fetch_size'] if !opts[:'fetch_size'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TyposquatSubdomainsResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"TyposquattingApi.subdomain_typosquatting",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TyposquattingApi#subdomain_typosquatting\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Typosquatting Lookup
     # Find typo variants of a brand. 5 credits per page.
     # @param [Hash] opts the optional parameters

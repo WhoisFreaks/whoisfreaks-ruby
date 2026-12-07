@@ -19,6 +19,7 @@ docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
 docs/BulkGeolocationRequest.md
+docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
 docs/BulkWhoisRequest.md
 docs/BulkWhoisResponse.md
@@ -37,6 +38,7 @@ docs/DatabasesIPGeolocationApi.md
 docs/DatabasesIPSecurityApi.md
 docs/DatabasesIPWHOISApi.md
 docs/DatabasesNewlyRegisteredApi.md
+docs/DatabasesStreamingApi.md
 docs/DatabasesSubdomainsApi.md
 docs/DatabasesThreatFeedApi.md
 docs/DatabasesWHOISApi.md
@@ -44,6 +46,7 @@ docs/DateRangeStatus.md
 docs/DgaFeatures.md
 docs/DgaScore.md
 docs/DnsBulkRequest.md
+docs/DnsEntryV22.md
 docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
@@ -61,6 +64,7 @@ docs/GeoNetwork.md
 docs/GeolocationApi.md
 docs/GeolocationResponse.md
 docs/HistoricalDnsResponse.md
+docs/HistoricalDnsResponseV22.md
 docs/IPReputationApi.md
 docs/IPWHOISApi.md
 docs/InetNum.md
@@ -83,6 +87,8 @@ docs/ReputationSignal.md
 docs/ReputationSignals.md
 docs/ResellerContact.md
 docs/ReverseDnsResponse.md
+docs/ReverseDnsResponseV22.md
+docs/ReverseDnsResponseV23.md
 docs/ReverseWhoisResponse.md
 docs/RiskCategory.md
 docs/Route.md
@@ -111,6 +117,8 @@ docs/SubdomainsResponse.md
 docs/ThreatFeedStatus.md
 docs/ThreatSource.md
 docs/TrustSignals.md
+docs/TyposquatSubdomain.md
+docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
 docs/TyposquattingResponse.md
@@ -134,6 +142,7 @@ lib/whoisfreaks/api/databases_ip_geolocation_api.rb
 lib/whoisfreaks/api/databases_ip_security_api.rb
 lib/whoisfreaks/api/databases_ipwhois_api.rb
 lib/whoisfreaks/api/databases_newly_registered_api.rb
+lib/whoisfreaks/api/databases_streaming_api.rb
 lib/whoisfreaks/api/databases_subdomains_api.rb
 lib/whoisfreaks/api/databases_threat_feed_api.rb
 lib/whoisfreaks/api/databases_whois_api.rb
@@ -161,6 +170,7 @@ lib/whoisfreaks/models/bulk_dns_response.rb
 lib/whoisfreaks/models/bulk_domain_availability_request.rb
 lib/whoisfreaks/models/bulk_domain_availability_response.rb
 lib/whoisfreaks/models/bulk_geolocation_request.rb
+lib/whoisfreaks/models/bulk_ip_reputation_v2_request.rb
 lib/whoisfreaks/models/bulk_whois_item.rb
 lib/whoisfreaks/models/bulk_whois_request.rb
 lib/whoisfreaks/models/bulk_whois_response.rb
@@ -174,6 +184,7 @@ lib/whoisfreaks/models/date_range_status.rb
 lib/whoisfreaks/models/dga_features.rb
 lib/whoisfreaks/models/dga_score.rb
 lib/whoisfreaks/models/dns_bulk_request.rb
+lib/whoisfreaks/models/dns_entry_v22.rb
 lib/whoisfreaks/models/dns_record.rb
 lib/whoisfreaks/models/dns_response.rb
 lib/whoisfreaks/models/domain_availability_item.rb
@@ -188,6 +199,7 @@ lib/whoisfreaks/models/geo_company.rb
 lib/whoisfreaks/models/geo_network.rb
 lib/whoisfreaks/models/geolocation_response.rb
 lib/whoisfreaks/models/historical_dns_response.rb
+lib/whoisfreaks/models/historical_dns_response_v22.rb
 lib/whoisfreaks/models/inet_num.rb
 lib/whoisfreaks/models/ip_location.rb
 lib/whoisfreaks/models/ip_reputation_response.rb
@@ -208,6 +220,8 @@ lib/whoisfreaks/models/reputation_signal.rb
 lib/whoisfreaks/models/reputation_signals.rb
 lib/whoisfreaks/models/reseller_contact.rb
 lib/whoisfreaks/models/reverse_dns_response.rb
+lib/whoisfreaks/models/reverse_dns_response_v22.rb
+lib/whoisfreaks/models/reverse_dns_response_v23.rb
 lib/whoisfreaks/models/reverse_whois_response.rb
 lib/whoisfreaks/models/risk_category.rb
 lib/whoisfreaks/models/route.rb
@@ -233,6 +247,8 @@ lib/whoisfreaks/models/subdomains_response.rb
 lib/whoisfreaks/models/threat_feed_status.rb
 lib/whoisfreaks/models/threat_source.rb
 lib/whoisfreaks/models/trust_signals.rb
+lib/whoisfreaks/models/typosquat_subdomain.rb
+lib/whoisfreaks/models/typosquat_subdomains_response.rb
 lib/whoisfreaks/models/typosquatting_domain.rb
 lib/whoisfreaks/models/typosquatting_response.rb
 lib/whoisfreaks/models/update_frequencies.rb
@@ -253,6 +269,7 @@ spec/api/databases_ip_geolocation_api_spec.rb
 spec/api/databases_ip_security_api_spec.rb
 spec/api/databases_ipwhois_api_spec.rb
 spec/api/databases_newly_registered_api_spec.rb
+spec/api/databases_streaming_api_spec.rb
 spec/api/databases_subdomains_api_spec.rb
 spec/api/databases_threat_feed_api_spec.rb
 spec/api/databases_whois_api_spec.rb
@@ -277,6 +294,7 @@ spec/models/bulk_dns_response_spec.rb
 spec/models/bulk_domain_availability_request_spec.rb
 spec/models/bulk_domain_availability_response_spec.rb
 spec/models/bulk_geolocation_request_spec.rb
+spec/models/bulk_ip_reputation_v2_request_spec.rb
 spec/models/bulk_whois_item_spec.rb
 spec/models/bulk_whois_request_spec.rb
 spec/models/bulk_whois_response_spec.rb
@@ -290,6 +308,7 @@ spec/models/date_range_status_spec.rb
 spec/models/dga_features_spec.rb
 spec/models/dga_score_spec.rb
 spec/models/dns_bulk_request_spec.rb
+spec/models/dns_entry_v22_spec.rb
 spec/models/dns_record_spec.rb
 spec/models/dns_response_spec.rb
 spec/models/domain_availability_item_spec.rb
@@ -304,6 +323,7 @@ spec/models/geo_company_spec.rb
 spec/models/geo_network_spec.rb
 spec/models/geolocation_response_spec.rb
 spec/models/historical_dns_response_spec.rb
+spec/models/historical_dns_response_v22_spec.rb
 spec/models/inet_num_spec.rb
 spec/models/ip_location_spec.rb
 spec/models/ip_reputation_response_spec.rb
@@ -324,6 +344,8 @@ spec/models/reputation_signal_spec.rb
 spec/models/reputation_signals_spec.rb
 spec/models/reseller_contact_spec.rb
 spec/models/reverse_dns_response_spec.rb
+spec/models/reverse_dns_response_v22_spec.rb
+spec/models/reverse_dns_response_v23_spec.rb
 spec/models/reverse_whois_response_spec.rb
 spec/models/risk_category_spec.rb
 spec/models/route_spec.rb
@@ -349,6 +371,8 @@ spec/models/subdomains_response_spec.rb
 spec/models/threat_feed_status_spec.rb
 spec/models/threat_source_spec.rb
 spec/models/trust_signals_spec.rb
+spec/models/typosquat_subdomain_spec.rb
+spec/models/typosquat_subdomains_response_spec.rb
 spec/models/typosquatting_domain_spec.rb
 spec/models/typosquatting_response_spec.rb
 spec/models/update_frequencies_spec.rb

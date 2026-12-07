@@ -87,6 +87,74 @@ module WhoisFreaks
       return data, status_code, headers
     end
 
+    # Bulk IP Reputation (v2.0)
+    # Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+    # @param bulk_ip_reputation_v2_request [BulkIpReputationV2Request] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<IpReputationResponse>]
+    def bulk_ip_reputation_v2(bulk_ip_reputation_v2_request, opts = {})
+      data, _status_code, _headers = bulk_ip_reputation_v2_with_http_info(bulk_ip_reputation_v2_request, opts)
+      data
+    end
+
+    # Bulk IP Reputation (v2.0)
+    # Up to 100 IPs, returning the same entry as GET /v2.0/security for each one. An invalid IP returns an error object for that entry only; the rest are still returned. 1 credit per IP.
+    # @param bulk_ip_reputation_v2_request [BulkIpReputationV2Request] 
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(Array<IpReputationResponse>, Integer, Hash)>] Array<IpReputationResponse> data, response status code and response headers
+    def bulk_ip_reputation_v2_with_http_info(bulk_ip_reputation_v2_request, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IPReputationApi.bulk_ip_reputation_v2 ...'
+      end
+      # verify the required parameter 'bulk_ip_reputation_v2_request' is set
+      if @api_client.config.client_side_validation && bulk_ip_reputation_v2_request.nil?
+        fail ArgumentError, "Missing the required parameter 'bulk_ip_reputation_v2_request' when calling IPReputationApi.bulk_ip_reputation_v2"
+      end
+      # resource path
+      local_var_path = '/v2.0/security'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+          header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(bulk_ip_reputation_v2_request)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'Array<IpReputationResponse>'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"IPReputationApi.bulk_ip_reputation_v2",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IPReputationApi#bulk_ip_reputation_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # IP Reputation Lookup
     # Threat intel for IP: VPN, proxy, Tor, bots. 1 credit.
     # @param ip [String] 
@@ -147,6 +215,70 @@ module WhoisFreaks
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: IPReputationApi#ip_reputation\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # IP Reputation Lookup (v2.0)
+    # Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+    # @param ip [String] IP address to look up.
+    # @param [Hash] opts the optional parameters
+    # @return [IpReputationResponse]
+    def ip_reputation_v2(ip, opts = {})
+      data, _status_code, _headers = ip_reputation_v2_with_http_info(ip, opts)
+      data
+    end
+
+    # IP Reputation Lookup (v2.0)
+    # Same lookup as /v1.0/security on a restructured response. The ASN block moves to the top level as asn, network gains the announced route prefix with the anycast and CDN flags, and the security block uses the newer field names with the added VPN, relay, residential proxy, bot and corporate gateway signals. Note that asn_name, allocation_status, num_of_ipv4_routes, num_of_ipv6_routes and network.company are only in v1.0. 1 credit.
+    # @param ip [String] IP address to look up.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(IpReputationResponse, Integer, Hash)>] IpReputationResponse data, response status code and response headers
+    def ip_reputation_v2_with_http_info(ip, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: IPReputationApi.ip_reputation_v2 ...'
+      end
+      # verify the required parameter 'ip' is set
+      if @api_client.config.client_side_validation && ip.nil?
+        fail ArgumentError, "Missing the required parameter 'ip' when calling IPReputationApi.ip_reputation_v2"
+      end
+      # resource path
+      local_var_path = '/v2.0/security'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ip'] = ip
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'IpReputationResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"IPReputationApi.ip_reputation_v2",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: IPReputationApi#ip_reputation_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

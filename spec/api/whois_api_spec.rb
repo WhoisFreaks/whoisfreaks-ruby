@@ -72,11 +72,17 @@ describe 'WHOISApi' do
   end
 
   # unit tests for whois_reverse
-  # Reverse WHOIS lookup by keyword
-  # @param keyword Keyword to search across WHOIS records
+  # Reverse WHOIS lookup by keyword, email, owner or company
+  # Find every domain whose WHOIS record carries a keyword, email, owner name or company. Pass exactly one of keyword, email, owner or company. Results are paginated 100 domains per page.
   # @param [Hash] opts the optional parameters
+  # @option opts [String] :keyword Domain keyword to search for. Matches every domain that contains it unless exact is true.
   # @option opts [Integer] :page Page number
   # @option opts [String] :format 
+  # @option opts [String] :email Email address in the WHOIS record, matched exactly or as a regex.
+  # @option opts [String] :owner Owner (registrant) name in the WHOIS record. Matched as a phrase unless exact is true.
+  # @option opts [String] :company Company name in the WHOIS record. Matched as a phrase unless exact is true.
+  # @option opts [String] :mode default returns each full WHOIS record. mini returns only num, domain_name, create_date, update_date, expiry_date and the registrant&#39;s name, email and company_name.
+  # @option opts [Boolean] :exact Set true to match keyword, owner or company exactly. Defaults to false.
   # @return [ReverseWhoisResponse]
   describe 'whois_reverse test' do
     it 'should work' do

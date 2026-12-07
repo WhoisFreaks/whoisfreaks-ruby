@@ -32,6 +32,21 @@ describe 'TyposquattingApi' do
     end
   end
 
+  # unit tests for subdomain_typosquatting
+  # Subdomain Typosquatting Lookup
+  # Find subdomains that carry a typo variant of a brand as one of their labels, such as login.paypa1.example.com. Phishing pages often hide the brand in the subdomain of an unrelated domain, so these hosts never show up in a domain typosquatting search. Pass either keyword or pattern, not both. 5 credits per page.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :keyword Brand or label to find typo variants for. 3 to 63 characters, letters, digits and hyphens, a single label with no dots, and it cannot start or end with a hyphen.
+  # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters and &#39;?&#39; matches one. At most 2 wildcards, at least 5 characters besides the wildcards, and no more than 63 characters in total.
+  # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern.
+  # @option opts [Integer] :fetch_size Subdomains per page. 100 when the parameter is left out, and values above 10000 are capped at 10000.
+  # @return [TyposquatSubdomainsResponse]
+  describe 'subdomain_typosquatting test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for typosquatting
   # Typosquatting Lookup
   # Find typo variants of a brand. 5 credits per page.
