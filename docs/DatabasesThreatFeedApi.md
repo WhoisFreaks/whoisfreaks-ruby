@@ -89,18 +89,13 @@ end
 
 Download a sample of the malware threat feed (CSV)
 
+Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
+
 ### Examples
 
 ```ruby
 require 'time'
 require 'whoisfreaks'
-# setup authorization
-WhoisFreaks.configure do |config|
-  # Configure API key authorization: ApiKeyAuth
-  config.api_key['apiKey'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['apiKey'] = 'Bearer'
-end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 
@@ -141,7 +136,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -226,18 +221,13 @@ end
 
 Download a sample of the phishing threat feed (CSV)
 
+Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
+
 ### Examples
 
 ```ruby
 require 'time'
 require 'whoisfreaks'
-# setup authorization
-WhoisFreaks.configure do |config|
-  # Configure API key authorization: ApiKeyAuth
-  config.api_key['apiKey'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['apiKey'] = 'Bearer'
-end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 
@@ -278,7 +268,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -363,18 +353,13 @@ end
 
 Download a sample of the spam threat feed (CSV)
 
+Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
+
 ### Examples
 
 ```ruby
 require 'time'
 require 'whoisfreaks'
-# setup authorization
-WhoisFreaks.configure do |config|
-  # Configure API key authorization: ApiKeyAuth
-  config.api_key['apiKey'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['apiKey'] = 'Bearer'
-end
 
 api_instance = WhoisFreaks::DatabasesThreatFeedApi.new
 
@@ -415,7 +400,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

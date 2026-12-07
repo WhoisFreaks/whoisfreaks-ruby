@@ -134,7 +134,7 @@ module WhoisFreaks
     end
 
     # Rotate API Key
-    # Rotate API Key. Returns the file/snapshot described by this operation.
+    # Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
     # @param [Hash] opts the optional parameters
     # @return [String]
     def rotate_api_key(opts = {})
@@ -143,7 +143,7 @@ module WhoisFreaks
     end
 
     # Rotate API Key
-    # Rotate API Key. Returns the file/snapshot described by this operation.
+    # Replaces your API key with a new one. The old key keeps working for 7 more days, and the key cannot be rotated again until then.
     # @param [Hash] opts the optional parameters
     # @return [Array<(String, Integer, Hash)>] String data, response status code and response headers
     def rotate_api_key_with_http_info(opts = {})

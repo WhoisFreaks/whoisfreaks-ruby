@@ -84,7 +84,7 @@ module WhoisFreaks
     end
 
     # IP to City Snapshot Status
-    # IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [SnapshotStatus]
     def db_ip_city_status(opts = {})
@@ -93,7 +93,7 @@ module WhoisFreaks
     end
 
     # IP to City Snapshot Status
-    # IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SnapshotStatus, Integer, Hash)>] SnapshotStatus data, response status code and response headers
     def db_ip_city_status_with_http_info(opts = {})
@@ -121,7 +121,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'SnapshotStatus'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesIPGeolocationApi.db_ip_city_status",
@@ -205,7 +205,7 @@ module WhoisFreaks
     end
 
     # IP to Country Snapshot Status
-    # IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [SnapshotStatus]
     def db_ip_country_status(opts = {})
@@ -214,7 +214,7 @@ module WhoisFreaks
     end
 
     # IP to Country Snapshot Status
-    # IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SnapshotStatus, Integer, Hash)>] SnapshotStatus data, response status code and response headers
     def db_ip_country_status_with_http_info(opts = {})
@@ -242,7 +242,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'SnapshotStatus'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesIPGeolocationApi.db_ip_country_status",

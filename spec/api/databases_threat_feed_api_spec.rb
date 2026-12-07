@@ -45,6 +45,7 @@ describe 'DatabasesThreatFeedApi' do
 
   # unit tests for download_threat_feed_malware_sample
   # Download a sample of the malware threat feed (CSV)
+  # Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
   # @param [Hash] opts the optional parameters
   # @return [File]
   describe 'download_threat_feed_malware_sample test' do
@@ -66,6 +67,7 @@ describe 'DatabasesThreatFeedApi' do
 
   # unit tests for download_threat_feed_phishing_sample
   # Download a sample of the phishing threat feed (CSV)
+  # Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
   # @param [Hash] opts the optional parameters
   # @return [File]
   describe 'download_threat_feed_phishing_sample test' do
@@ -87,6 +89,7 @@ describe 'DatabasesThreatFeedApi' do
 
   # unit tests for download_threat_feed_spam_sample
   # Download a sample of the spam threat feed (CSV)
+  # Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
   # @param [Hash] opts the optional parameters
   # @return [File]
   describe 'download_threat_feed_spam_sample test' do

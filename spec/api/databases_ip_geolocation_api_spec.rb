@@ -46,7 +46,7 @@ describe 'DatabasesIPGeolocationApi' do
 
   # unit tests for db_ip_city_status
   # IP to City Snapshot Status
-  # IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+  # Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
   # @param [Hash] opts the optional parameters
   # @return [SnapshotStatus]
   describe 'db_ip_city_status test' do
@@ -69,7 +69,7 @@ describe 'DatabasesIPGeolocationApi' do
 
   # unit tests for db_ip_country_status
   # IP to Country Snapshot Status
-  # IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+  # Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
   # @param [Hash] opts the optional parameters
   # @return [SnapshotStatus]
   describe 'db_ip_country_status test' do

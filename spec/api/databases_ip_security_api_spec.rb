@@ -46,7 +46,7 @@ describe 'DatabasesIPSecurityApi' do
 
   # unit tests for db_ip_security_status
   # IP Security Snapshot Status
-  # IP Security Snapshot Status. Returns the file/snapshot described by this operation.
+  # Latest IP security snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
   # @param [Hash] opts the optional parameters
   # @return [SnapshotStatus]
   describe 'db_ip_security_status test' do

@@ -84,7 +84,7 @@ module WhoisFreaks
     end
 
     # ASN WHOIS Snapshot Status
-    # ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [SnapshotStatus]
     def db_asn_whois_status(opts = {})
@@ -93,7 +93,7 @@ module WhoisFreaks
     end
 
     # ASN WHOIS Snapshot Status
-    # ASN WHOIS Snapshot Status. Returns the file/snapshot described by this operation.
+    # Latest ASN WHOIS snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
     # @param [Hash] opts the optional parameters
     # @return [Array<(SnapshotStatus, Integer, Hash)>] SnapshotStatus data, response status code and response headers
     def db_asn_whois_status_with_http_info(opts = {})
@@ -121,7 +121,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'SnapshotStatus'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesASNWHOISApi.db_asn_whois_status",

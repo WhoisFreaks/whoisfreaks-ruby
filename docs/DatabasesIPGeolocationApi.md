@@ -87,20 +87,13 @@ end
 
 IP to City Snapshot Status
 
-IP to City Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to city snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Examples
 
 ```ruby
 require 'time'
 require 'whoisfreaks'
-# setup authorization
-WhoisFreaks.configure do |config|
-  # Configure API key authorization: ApiKeyAuth
-  config.api_key['apiKey'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['apiKey'] = 'Bearer'
-end
 
 api_instance = WhoisFreaks::DatabasesIPGeolocationApi.new
 
@@ -141,7 +134,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 
@@ -226,20 +219,13 @@ end
 
 IP to Country Snapshot Status
 
-IP to Country Snapshot Status. Returns the file/snapshot described by this operation.
+Latest IP to country snapshot: its file name, the date it was created and the date it will be deleted. No API key required.
 
 ### Examples
 
 ```ruby
 require 'time'
 require 'whoisfreaks'
-# setup authorization
-WhoisFreaks.configure do |config|
-  # Configure API key authorization: ApiKeyAuth
-  config.api_key['apiKey'] = 'YOUR API KEY'
-  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
-  # config.api_key_prefix['apiKey'] = 'Bearer'
-end
 
 api_instance = WhoisFreaks::DatabasesIPGeolocationApi.new
 
@@ -280,7 +266,7 @@ This endpoint does not need any parameter.
 
 ### Authorization
 
-[ApiKeyAuth](../README.md#ApiKeyAuth)
+No authorization required
 
 ### HTTP request headers
 

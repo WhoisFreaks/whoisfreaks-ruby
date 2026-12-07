@@ -78,6 +78,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the malware threat feed (CSV)
+    # Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [File]
     def download_threat_feed_malware_sample(opts = {})
@@ -86,6 +87,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the malware threat feed (CSV)
+    # Downloads a fixed sample of the malware threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_malware_sample_with_http_info(opts = {})
@@ -113,7 +115,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'File'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesThreatFeedApi.download_threat_feed_malware_sample",
@@ -191,6 +193,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the phishing threat feed (CSV)
+    # Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [File]
     def download_threat_feed_phishing_sample(opts = {})
@@ -199,6 +202,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the phishing threat feed (CSV)
+    # Downloads a fixed sample of the phishing threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_phishing_sample_with_http_info(opts = {})
@@ -226,7 +230,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'File'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesThreatFeedApi.download_threat_feed_phishing_sample",
@@ -304,6 +308,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the spam threat feed (CSV)
+    # Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [File]
     def download_threat_feed_spam_sample(opts = {})
@@ -312,6 +317,7 @@ module WhoisFreaks
     end
 
     # Download a sample of the spam threat feed (CSV)
+    # Downloads a fixed sample of the spam threat feed. No API key and no date are needed.
     # @param [Hash] opts the optional parameters
     # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def download_threat_feed_spam_sample_with_http_info(opts = {})
@@ -339,7 +345,7 @@ module WhoisFreaks
       return_type = opts[:debug_return_type] || 'File'
 
       # auth_names
-      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+      auth_names = opts[:debug_auth_names] || []
 
       new_options = opts.merge(
         :operation => :"DatabasesThreatFeedApi.download_threat_feed_spam_sample",
