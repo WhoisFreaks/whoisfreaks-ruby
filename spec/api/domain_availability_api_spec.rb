@@ -46,6 +46,20 @@ describe 'DomainAvailabilityApi' do
     end
   end
 
+  # unit tests for bulk_domain_availability_v3
+  # Bulk Domain Availability Check with Lifecycle Stage (v3.0)
+  # Two bulk modes. Mode 1: POST domainNames array. Mode 2: POST tld array plus domain query param. Max 100 domains per request. Same request as v2.0; each UNAVAILABLE domain also returns lifecycle_stage, expiry_date and domain_status. 1 credit per domain checked.
+  # @param bulk_domain_availability_request 
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :domain Required for TLD-mode bulk check (base domain).
+  # @option opts [String] :format 
+  # @return [BulkDomainAvailabilityResponseV3]
+  describe 'bulk_domain_availability_v3 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for domain_availability_v2
   # Domain Availability Check with Suggestions
   # Check availability of a single domain and optionally get suggestions across multiple TLDs. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
@@ -56,6 +70,21 @@ describe 'DomainAvailabilityApi' do
   # @option opts [String] :format 
   # @return [DomainAvailabilityResponse]
   describe 'domain_availability_v2 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for domain_availability_v3
+  # Domain Availability Check with Lifecycle Stage (v3.0)
+  # Check availability of a single domain and optionally get suggestions across multiple TLDs. Same request as v2.0; for each UNAVAILABLE domain v3.0 also returns lifecycle_stage, expiry_date and domain_status from the live WHOIS lookup, at the same credit cost. 1 credit per domain checked. sug&#x3D;false checks only the queried domain; sug&#x3D;true returns up to &#x60;count&#x60; (max 100) TLD suggestions.
+  # @param domain The domain name to check
+  # @param [Hash] opts the optional parameters
+  # @option opts [Boolean] :sug Whether to return TLD suggestions alongside the queried domain.
+  # @option opts [Integer] :count Number of TLD suggestions to return when sug&#x3D;true, from 5 to 100. A value below 5 is treated as 5.
+  # @option opts [String] :format 
+  # @return [DomainAvailabilityResponseV3]
+  describe 'domain_availability_v3 test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

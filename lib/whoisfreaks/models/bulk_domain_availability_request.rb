@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module WhoisFreaks
-  # Request body for POST /v2.0/domain/availability. Use domainNames OR tld.
+  # Request body for POST /v2.0 and /v3.0/domain/availability. Use domainNames OR tld.
   class BulkDomainAvailabilityRequest
     # Mode 1: list of full domain names. Cannot be used with tld.
     attr_accessor :domain_names

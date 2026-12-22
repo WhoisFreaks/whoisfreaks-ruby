@@ -18,6 +18,7 @@ docs/AsnWhoisResponse.md
 docs/BulkDnsResponse.md
 docs/BulkDomainAvailabilityRequest.md
 docs/BulkDomainAvailabilityResponse.md
+docs/BulkDomainAvailabilityResponseV3.md
 docs/BulkGeolocationRequest.md
 docs/BulkIpReputationV2Request.md
 docs/BulkWhoisItem.md
@@ -52,7 +53,9 @@ docs/DnsRecord.md
 docs/DnsResponse.md
 docs/DomainAvailabilityApi.md
 docs/DomainAvailabilityItem.md
+docs/DomainAvailabilityItemV3.md
 docs/DomainAvailabilityResponse.md
+docs/DomainAvailabilityResponseV3.md
 docs/DomainReputationApi.md
 docs/DomainReputationInput.md
 docs/DomainReputationResponse.md
@@ -177,6 +180,7 @@ lib/whoisfreaks/models/asn_whois_response.rb
 lib/whoisfreaks/models/bulk_dns_response.rb
 lib/whoisfreaks/models/bulk_domain_availability_request.rb
 lib/whoisfreaks/models/bulk_domain_availability_response.rb
+lib/whoisfreaks/models/bulk_domain_availability_response_v3.rb
 lib/whoisfreaks/models/bulk_geolocation_request.rb
 lib/whoisfreaks/models/bulk_ip_reputation_v2_request.rb
 lib/whoisfreaks/models/bulk_whois_item.rb
@@ -197,7 +201,9 @@ lib/whoisfreaks/models/dns_entry_v22.rb
 lib/whoisfreaks/models/dns_record.rb
 lib/whoisfreaks/models/dns_response.rb
 lib/whoisfreaks/models/domain_availability_item.rb
+lib/whoisfreaks/models/domain_availability_item_v3.rb
 lib/whoisfreaks/models/domain_availability_response.rb
+lib/whoisfreaks/models/domain_availability_response_v3.rb
 lib/whoisfreaks/models/domain_reputation_input.rb
 lib/whoisfreaks/models/domain_reputation_response.rb
 lib/whoisfreaks/models/eligibility_info.rb
@@ -309,6 +315,7 @@ spec/models/asn_whois_response_spec.rb
 spec/models/bulk_dns_response_spec.rb
 spec/models/bulk_domain_availability_request_spec.rb
 spec/models/bulk_domain_availability_response_spec.rb
+spec/models/bulk_domain_availability_response_v3_spec.rb
 spec/models/bulk_geolocation_request_spec.rb
 spec/models/bulk_ip_reputation_v2_request_spec.rb
 spec/models/bulk_whois_item_spec.rb
@@ -329,7 +336,9 @@ spec/models/dns_entry_v22_spec.rb
 spec/models/dns_record_spec.rb
 spec/models/dns_response_spec.rb
 spec/models/domain_availability_item_spec.rb
+spec/models/domain_availability_item_v3_spec.rb
 spec/models/domain_availability_response_spec.rb
+spec/models/domain_availability_response_v3_spec.rb
 spec/models/domain_reputation_input_spec.rb
 spec/models/domain_reputation_response_spec.rb
 spec/models/eligibility_info_spec.rb
