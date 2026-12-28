@@ -39,6 +39,8 @@ describe 'DNSApi' do
   # @param dns_bulk_request 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :format 
+  # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth.
+  # @option opts [Boolean] :is_authoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database.
   # @return [BulkDnsResponse]
   describe 'dns_bulk test' do
     it 'should work' do
@@ -65,7 +67,7 @@ describe 'DNSApi' do
   # Historical DNS Lookup (v2.2)
   # Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
   # @param domain_name Domain to look up.
-  # @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+  # @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :page Page of results to return. Defaults to 1.
   # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -82,7 +84,7 @@ describe 'DNSApi' do
   # Historical DNS Lookup (v2.3)
   # Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
   # @param domain_name Domain to look up.
-  # @param type Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+  # @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :page Page of results to return. Defaults to 1.
   # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -95,14 +97,34 @@ describe 'DNSApi' do
     end
   end
 
+  # unit tests for dns_historical_v24
+  # Historical DNS Lookup (v2.4)
+  # Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+  # @param domain_name Domain to look up.
+  # @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Integer] :page Page of results to return. Defaults to 1.
+  # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+  # @option opts [String] :sort_by Field to sort on. Only applies when sort is given.
+  # @option opts [String] :format 
+  # @return [HistoricalDnsResponseV24]
+  describe 'dns_historical_v24 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for dns_live
   # Live DNS Lookup
   # Real-time DNS record lookup. 1 credit per query.
-  # @param type all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+  # @param type all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :domain_name 
   # @option opts [String] :ip_address Use for PTR lookups
   # @option opts [String] :format 
+  # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out.
+  # @option opts [Boolean] :relative_records Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way.
+  # @option opts [Boolean] :is_authoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database.
   # @return [DnsResponse]
   describe 'dns_live test' do
     it 'should work' do
@@ -113,7 +135,7 @@ describe 'DNSApi' do
   # unit tests for dns_reverse
   # Reverse DNS Lookup
   # Search domains by IP or DNS value. 5 credits per page.
-  # @param value IP, CIDR, or record value
+  # @param value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
   # @param type 
   # @param [Hash] opts the optional parameters
   # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -130,7 +152,7 @@ describe 'DNSApi' do
   # unit tests for dns_reverse_v22
   # Reverse DNS Lookup (v2.2)
   # Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-  # @param value IP, CIDR, or record value
+  # @param value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
   # @param type DNS record type to search by.
   # @param [Hash] opts the optional parameters
   # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -148,7 +170,7 @@ describe 'DNSApi' do
   # unit tests for dns_reverse_v23
   # Reverse DNS Lookup (v2.3)
   # Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-  # @param value IP, CIDR, or record value
+  # @param value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
   # @param type DNS record type to search by.
   # @param [Hash] opts the optional parameters
   # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP.
@@ -158,6 +180,24 @@ describe 'DNSApi' do
   # @option opts [String] :format 
   # @return [ReverseDnsResponseV23]
   describe 'dns_reverse_v23 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for dns_reverse_v24
+  # Reverse DNS Lookup (v2.4)
+  # Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+  # @param value What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+  # @param type DNS record type to search by.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP.
+  # @option opts [Integer] :page Page of results to return. Defaults to 1.
+  # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+  # @option opts [String] :sort_by Field to sort on. Only applies when sort is given.
+  # @option opts [String] :format 
+  # @return [ReverseDnsResponseV24]
+  describe 'dns_reverse_v24 test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

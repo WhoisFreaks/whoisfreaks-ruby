@@ -25,6 +25,8 @@ module WhoisFreaks
     # @param dns_bulk_request [DnsBulkRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :format  (default to 'json')
+    # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (default to 0)
+    # @option opts [Boolean] :is_authoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (default to false)
     # @return [BulkDnsResponse]
     def dns_bulk(type, dns_bulk_request, opts = {})
       data, _status_code, _headers = dns_bulk_with_http_info(type, dns_bulk_request, opts)
@@ -37,6 +39,8 @@ module WhoisFreaks
     # @param dns_bulk_request [DnsBulkRequest] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :format  (default to 'json')
+    # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set isAuthoritative&#x3D;true to leave them out. Note the spelling: the single lookup endpoint names this cnameDepth. (default to 0)
+    # @option opts [Boolean] :is_authoritative Set true to read the records from each zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address; pass cname_depth to follow it. Answers read this way are not added to the DNS history database. (default to false)
     # @return [Array<(BulkDnsResponse, Integer, Hash)>] BulkDnsResponse data, response status code and response headers
     def dns_bulk_with_http_info(type, dns_bulk_request, opts = {})
       if @api_client.config.debugging
@@ -54,6 +58,14 @@ module WhoisFreaks
       if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
         fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
       end
+      if @api_client.config.client_side_validation && !opts[:'cname_depth'].nil? && opts[:'cname_depth'] > 15
+        fail ArgumentError, 'invalid value for "opts[:"cname_depth"]" when calling DNSApi.dns_bulk, must be smaller than or equal to 15.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'cname_depth'].nil? && opts[:'cname_depth'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"cname_depth"]" when calling DNSApi.dns_bulk, must be greater than or equal to 0.'
+      end
+
       # resource path
       local_var_path = '/v2.0/dns/bulk/live'
 
@@ -61,6 +73,8 @@ module WhoisFreaks
       query_params = opts[:query_params] || {}
       query_params[:'type'] = type
       query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+      query_params[:'cname_depth'] = opts[:'cname_depth'] if !opts[:'cname_depth'].nil?
+      query_params[:'isAuthoritative'] = opts[:'is_authoritative'] if !opts[:'is_authoritative'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -185,7 +199,7 @@ module WhoisFreaks
     # Historical DNS Lookup (v2.2)
     # Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
     # @param domain_name [String] Domain to look up.
-    # @param type [String] Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
     # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -200,7 +214,7 @@ module WhoisFreaks
     # Historical DNS Lookup (v2.2)
     # Same records as /v2.0/dns/historical, with two differences. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 2 credits per page (100 records/page).
     # @param domain_name [String] Domain to look up.
-    # @param type [String] Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
     # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -280,7 +294,7 @@ module WhoisFreaks
     # Historical DNS Lookup (v2.3)
     # Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
     # @param domain_name [String] Domain to look up.
-    # @param type [String] Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
     # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -295,7 +309,7 @@ module WhoisFreaks
     # Historical DNS Lookup (v2.3)
     # Same response as /v2.2/dns/historical. The difference is in error handling. Up to v2.2 a query that failed or ran past the server time limit still returned HTTP 200 with totalRecords 0, which was indistinguishable from a domain with no history. From v2.3 that case returns HTTP 408 instead. 2 credits per page (100 records/page).
     # @param domain_name [String] Domain to look up.
-    # @param type [String] Comma separated DNS record types to return, for example A,MX,TXT. Defaults to all.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
     # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
@@ -372,13 +386,111 @@ module WhoisFreaks
       return data, status_code, headers
     end
 
+    # Historical DNS Lookup (v2.4)
+    # Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+    # @param domain_name [String] Domain to look up.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
+    # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+    # @option opts [String] :sort_by Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+    # @option opts [String] :format  (default to 'json')
+    # @return [HistoricalDnsResponseV24]
+    def dns_historical_v24(domain_name, type, opts = {})
+      data, _status_code, _headers = dns_historical_v24_with_http_info(domain_name, type, opts)
+      data
+    end
+
+    # Historical DNS Lookup (v2.4)
+    # Every record carries its own firstSeen and lastSeen. An entry still groups the records last seen on the same day, and its firstSeen is the earliest one among them. Up to v2.3 only the entry had dates, so records that shared a last seen day also shared one firstSeen. A name without history and a page after the last one both return HTTP 404. 2 credits per page (100 records/page).
+    # @param domain_name [String] Domain to look up.
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
+    # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+    # @option opts [String] :sort_by Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+    # @option opts [String] :format  (default to 'json')
+    # @return [Array<(HistoricalDnsResponseV24, Integer, Hash)>] HistoricalDnsResponseV24 data, response status code and response headers
+    def dns_historical_v24_with_http_info(domain_name, type, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DNSApi.dns_historical_v24 ...'
+      end
+      # verify the required parameter 'domain_name' is set
+      if @api_client.config.client_side_validation && domain_name.nil?
+        fail ArgumentError, "Missing the required parameter 'domain_name' when calling DNSApi.dns_historical_v24"
+      end
+      # verify the required parameter 'type' is set
+      if @api_client.config.client_side_validation && type.nil?
+        fail ArgumentError, "Missing the required parameter 'type' when calling DNSApi.dns_historical_v24"
+      end
+      allowable_values = ["asc", "desc"]
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["firstSeen", "lastSeen"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["json", "xml"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v2.4/dns/historical'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'domainName'] = domain_name
+      query_params[:'type'] = type
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'HistoricalDnsResponseV24'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"DNSApi.dns_historical_v24",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DNSApi#dns_historical_v24\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Live DNS Lookup
     # Real-time DNS record lookup. 1 credit per query.
-    # @param type [String] all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :domain_name 
     # @option opts [String] :ip_address Use for PTR lookups
     # @option opts [String] :format  (default to 'json')
+    # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (default to 0)
+    # @option opts [Boolean] :relative_records Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (default to true)
+    # @option opts [Boolean] :is_authoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (default to false)
     # @return [DnsResponse]
     def dns_live(type, opts = {})
       data, _status_code, _headers = dns_live_with_http_info(type, opts)
@@ -387,11 +499,14 @@ module WhoisFreaks
 
     # Live DNS Lookup
     # Real-time DNS record lookup. 1 credit per query.
-    # @param type [String] all or comma-separated: A,MX,NS,TXT,SOA,SPF,AAAA,CNAME
+    # @param type [String] all, or a comma separated list of A, AAAA, NS, MX, CNAME, TXT, SPF and SOA. A request without it is refused with 400.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :domain_name 
     # @option opts [String] :ip_address Use for PTR lookups
     # @option opts [String] :format  (default to 'json')
+    # @option opts [Integer] :cname_depth How many CNAME links to follow before returning the records they point at, from 0 (the default) to 15. Any other value is refused with 400. Even at 0, a normal lookup also returns the addresses at the end of an alias chain. Set relativeRecords&#x3D;false or isAuthoritative&#x3D;true to leave them out. (default to 0)
+    # @option opts [Boolean] :relative_records Keeps the records picked up for other names along the way, such as a CNAME target&#39;s own records. Set false to return only the records whose name is the queried domain itself. PTR records are kept either way. (default to true)
+    # @option opts [Boolean] :is_authoritative Set true to read the records from the zone&#39;s own nameservers instead of a recursive resolver, so every TTL is the zone&#39;s full value rather than what is left of a cached copy. A name that is an alias into another zone then returns its CNAME and no address, because that is all the zone holds: pass cnameDepth to follow it. Answers read this way are not added to the DNS history database. (default to false)
     # @return [Array<(DnsResponse, Integer, Hash)>] DnsResponse data, response status code and response headers
     def dns_live_with_http_info(type, opts = {})
       if @api_client.config.debugging
@@ -405,6 +520,14 @@ module WhoisFreaks
       if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
         fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
       end
+      if @api_client.config.client_side_validation && !opts[:'cname_depth'].nil? && opts[:'cname_depth'] > 15
+        fail ArgumentError, 'invalid value for "opts[:"cname_depth"]" when calling DNSApi.dns_live, must be smaller than or equal to 15.'
+      end
+
+      if @api_client.config.client_side_validation && !opts[:'cname_depth'].nil? && opts[:'cname_depth'] < 0
+        fail ArgumentError, 'invalid value for "opts[:"cname_depth"]" when calling DNSApi.dns_live, must be greater than or equal to 0.'
+      end
+
       # resource path
       local_var_path = '/v2.0/dns/live'
 
@@ -414,6 +537,9 @@ module WhoisFreaks
       query_params[:'domainName'] = opts[:'domain_name'] if !opts[:'domain_name'].nil?
       query_params[:'ipAddress'] = opts[:'ip_address'] if !opts[:'ip_address'].nil?
       query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+      query_params[:'cnameDepth'] = opts[:'cname_depth'] if !opts[:'cname_depth'].nil?
+      query_params[:'relativeRecords'] = opts[:'relative_records'] if !opts[:'relative_records'].nil?
+      query_params[:'isAuthoritative'] = opts[:'is_authoritative'] if !opts[:'is_authoritative'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -451,7 +577,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup
     # Search domains by IP or DNS value. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -466,7 +592,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup
     # Search domains by IP or DNS value. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] 
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -487,7 +613,7 @@ module WhoisFreaks
         fail ArgumentError, "Missing the required parameter 'type' when calling DNSApi.dns_reverse"
       end
       # verify enum value
-      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa"]
+      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa", "spf"]
       if @api_client.config.client_side_validation && !allowable_values.include?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end
@@ -547,7 +673,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup (v2.2)
     # Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] DNS record type to search by.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -563,7 +689,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup (v2.2)
     # Same search as /v2.1/dns/reverse. Each entry reports firstSeen and lastSeen instead of queryTime, and the results can be sorted. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] DNS record type to search by.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -585,7 +711,7 @@ module WhoisFreaks
         fail ArgumentError, "Missing the required parameter 'type' when calling DNSApi.dns_reverse_v22"
       end
       # verify enum value
-      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa"]
+      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa", "spf"]
       if @api_client.config.client_side_validation && !allowable_values.include?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end
@@ -650,7 +776,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup (v2.3)
     # Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] DNS record type to search by.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -666,7 +792,7 @@ module WhoisFreaks
 
     # Reverse DNS Lookup (v2.3)
     # Same search as /v2.2/dns/reverse, with a bounded total. Counting every match of a broad search can take minutes, so from v2.3 the count stops at 10,000 and totalRecordsCapped reports whether it did. When totalRecordsCapped is true the real total is higher than totalRecords and totalPages is capped with it. Earlier versions still return the exact total. A query that runs past the server time limit returns HTTP 408. 5 credits per page.
-    # @param value [String] IP, CIDR, or record value
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
     # @param type [String] DNS record type to search by.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
@@ -688,7 +814,7 @@ module WhoisFreaks
         fail ArgumentError, "Missing the required parameter 'type' when calling DNSApi.dns_reverse_v23"
       end
       # verify enum value
-      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa"]
+      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa", "spf"]
       if @api_client.config.client_side_validation && !allowable_values.include?(type)
         fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
       end
@@ -747,6 +873,109 @@ module WhoisFreaks
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: DNSApi#dns_reverse_v23\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Reverse DNS Lookup (v2.4)
+    # Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+    # @param type [String] DNS record type to search by.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
+    # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
+    # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+    # @option opts [String] :sort_by Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+    # @option opts [String] :format  (default to 'json')
+    # @return [ReverseDnsResponseV24]
+    def dns_reverse_v24(value, type, opts = {})
+      data, _status_code, _headers = dns_reverse_v24_with_http_info(value, type, opts)
+      data
+    end
+
+    # Reverse DNS Lookup (v2.4)
+    # Same search as /v2.3/dns/reverse. Every record carries its own firstSeen and lastSeen, and the dates of an entry span all of its records. The total still stops at 10,000 and totalRecordsCapped reports whether it did. A search without matches and a page after the last one both return HTTP 404. 5 credits per page.
+    # @param value [String] What to search for; what fits depends on type. For a and aaaa, an IP address or a CIDR range, from /16 to /32 for IPv4 and from /64 to /128 for IPv6. For ns, mx and cname, a host name. For txt and spf, the text of the record. For soa, the contact mailbox (the admin field) written as a host name, such as hostmaster.example.com, not the name server.
+    # @param type [String] DNS record type to search by.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Boolean] :exact Set true to match value exactly. Defaults to false, where value is treated as a pattern and &#39;*&#39; matches any characters. Ignored for A and AAAA records, which always match the IP. (default to false)
+    # @option opts [Integer] :page Page of results to return. Defaults to 1. (default to 1)
+    # @option opts [String] :sort Sort direction. Omit to leave the results unsorted.
+    # @option opts [String] :sort_by Field to sort on. Only applies when sort is given. (default to 'lastSeen')
+    # @option opts [String] :format  (default to 'json')
+    # @return [Array<(ReverseDnsResponseV24, Integer, Hash)>] ReverseDnsResponseV24 data, response status code and response headers
+    def dns_reverse_v24_with_http_info(value, type, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: DNSApi.dns_reverse_v24 ...'
+      end
+      # verify the required parameter 'value' is set
+      if @api_client.config.client_side_validation && value.nil?
+        fail ArgumentError, "Missing the required parameter 'value' when calling DNSApi.dns_reverse_v24"
+      end
+      # verify the required parameter 'type' is set
+      if @api_client.config.client_side_validation && type.nil?
+        fail ArgumentError, "Missing the required parameter 'type' when calling DNSApi.dns_reverse_v24"
+      end
+      # verify enum value
+      allowable_values = ["a", "mx", "cname", "ns", "aaaa", "txt", "soa", "spf"]
+      if @api_client.config.client_side_validation && !allowable_values.include?(type)
+        fail ArgumentError, "invalid value for \"type\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["asc", "desc"]
+      if @api_client.config.client_side_validation && opts[:'sort'] && !allowable_values.include?(opts[:'sort'])
+        fail ArgumentError, "invalid value for \"sort\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["firstSeen", "lastSeen"]
+      if @api_client.config.client_side_validation && opts[:'sort_by'] && !allowable_values.include?(opts[:'sort_by'])
+        fail ArgumentError, "invalid value for \"sort_by\", must be one of #{allowable_values}"
+      end
+      allowable_values = ["json", "xml"]
+      if @api_client.config.client_side_validation && opts[:'format'] && !allowable_values.include?(opts[:'format'])
+        fail ArgumentError, "invalid value for \"format\", must be one of #{allowable_values}"
+      end
+      # resource path
+      local_var_path = '/v2.4/dns/reverse'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'value'] = value
+      query_params[:'type'] = type
+      query_params[:'exact'] = opts[:'exact'] if !opts[:'exact'].nil?
+      query_params[:'page'] = opts[:'page'] if !opts[:'page'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'sortBy'] = opts[:'sort_by'] if !opts[:'sort_by'].nil?
+      query_params[:'format'] = opts[:'format'] if !opts[:'format'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ReverseDnsResponseV24'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"DNSApi.dns_reverse_v24",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: DNSApi#dns_reverse_v24\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
