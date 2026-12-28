@@ -118,6 +118,7 @@ module WhoisFreaks
     # @option opts [String] :keyword 
     # @option opts [String] :pattern 
     # @option opts [String] :page_token 
+    # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
     # @return [TyposquattingResponse]
     def typosquatting(opts = {})
       data, _status_code, _headers = typosquatting_with_http_info(opts)
@@ -130,6 +131,7 @@ module WhoisFreaks
     # @option opts [String] :keyword 
     # @option opts [String] :pattern 
     # @option opts [String] :page_token 
+    # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
     # @return [Array<(TyposquattingResponse, Integer, Hash)>] TyposquattingResponse data, response status code and response headers
     def typosquatting_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -143,6 +145,7 @@ module WhoisFreaks
       query_params[:'keyword'] = opts[:'keyword'] if !opts[:'keyword'].nil?
       query_params[:'pattern'] = opts[:'pattern'] if !opts[:'pattern'].nil?
       query_params[:'pageToken'] = opts[:'page_token'] if !opts[:'page_token'].nil?
+      query_params[:'includeCombos'] = opts[:'include_combos'] if !opts[:'include_combos'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

@@ -54,6 +54,7 @@ describe 'TyposquattingApi' do
   # @option opts [String] :keyword 
   # @option opts [String] :pattern 
   # @option opts [String] :page_token 
+  # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
   # @return [TyposquattingResponse]
   describe 'typosquatting test' do
     it 'should work' do

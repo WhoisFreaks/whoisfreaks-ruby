@@ -112,7 +112,8 @@ api_instance = WhoisFreaks::TyposquattingApi.new
 opts = {
   keyword: 'whoisfreaks', # String | 
   pattern: 'whois*', # String | 
-  page_token: 'page_token_example' # String | 
+  page_token: 'page_token_example', # String | 
+  include_combos: true # Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
 }
 
 begin
@@ -149,6 +150,7 @@ end
 | **keyword** | **String** |  | [optional] |
 | **pattern** | **String** |  | [optional] |
 | **page_token** | **String** |  | [optional] |
+| **include_combos** | **Boolean** | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional][default to false] |
 
 ### Return type
 
