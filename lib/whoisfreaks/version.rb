@@ -11,5 +11,5 @@ Generator version: 7.11.0
 =end
 
 module WhoisFreaks
-  VERSION = '0.31.0'
+  VERSION = '0.32.0'
 end
