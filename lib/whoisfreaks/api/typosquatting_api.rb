@@ -180,5 +180,74 @@ module WhoisFreaks
       end
       return data, status_code, headers
     end
+
+    # Typosquatting Lookup with Variant Type (v3.1)
+    # Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+    # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both.
+    # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+    # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
+    # @return [TyposquattingResponseV31]
+    def typosquatting_v31(opts = {})
+      data, _status_code, _headers = typosquatting_v31_with_http_info(opts)
+      data
+    end
+
+    # Typosquatting Lookup with Variant Type (v3.1)
+    # Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+    # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both.
+    # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+    # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. (default to false)
+    # @return [Array<(TyposquattingResponseV31, Integer, Hash)>] TyposquattingResponseV31 data, response status code and response headers
+    def typosquatting_v31_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: TyposquattingApi.typosquatting_v31 ...'
+      end
+      # resource path
+      local_var_path = '/v3.1/domain/typos'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'keyword'] = opts[:'keyword'] if !opts[:'keyword'].nil?
+      query_params[:'pattern'] = opts[:'pattern'] if !opts[:'pattern'].nil?
+      query_params[:'pageToken'] = opts[:'page_token'] if !opts[:'page_token'].nil?
+      query_params[:'includeCombos'] = opts[:'include_combos'] if !opts[:'include_combos'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json']) unless header_params['Accept']
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TyposquattingResponseV31'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['ApiKeyAuth']
+
+      new_options = opts.merge(
+        :operation => :"TyposquattingApi.typosquatting_v31",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: TyposquattingApi#typosquatting_v31\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
   end
 end

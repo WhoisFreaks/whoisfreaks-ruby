@@ -135,7 +135,9 @@ docs/TyposquatSubdomain.md
 docs/TyposquatSubdomainsResponse.md
 docs/TyposquattingApi.md
 docs/TyposquattingDomain.md
+docs/TyposquattingDomainV31.md
 docs/TyposquattingResponse.md
+docs/TyposquattingResponseV31.md
 docs/UpdateFrequencies.md
 docs/WHOISApi.md
 docs/WhoisHistoricalItem.md
@@ -279,7 +281,9 @@ lib/whoisfreaks/models/trust_signals.rb
 lib/whoisfreaks/models/typosquat_subdomain.rb
 lib/whoisfreaks/models/typosquat_subdomains_response.rb
 lib/whoisfreaks/models/typosquatting_domain.rb
+lib/whoisfreaks/models/typosquatting_domain_v31.rb
 lib/whoisfreaks/models/typosquatting_response.rb
+lib/whoisfreaks/models/typosquatting_response_v31.rb
 lib/whoisfreaks/models/update_frequencies.rb
 lib/whoisfreaks/models/whois_historical_item.rb
 lib/whoisfreaks/models/whois_historical_response.rb
@@ -418,7 +422,9 @@ spec/models/trust_signals_spec.rb
 spec/models/typosquat_subdomain_spec.rb
 spec/models/typosquat_subdomains_response_spec.rb
 spec/models/typosquatting_domain_spec.rb
+spec/models/typosquatting_domain_v31_spec.rb
 spec/models/typosquatting_response_spec.rb
+spec/models/typosquatting_response_v31_spec.rb
 spec/models/update_frequencies_spec.rb
 spec/models/whois_historical_item_spec.rb
 spec/models/whois_historical_response_spec.rb

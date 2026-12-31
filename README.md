@@ -62,7 +62,7 @@ gem install whoisfreaks
 Or add it to your Gemfile:
 
 ```ruby
-gem "whoisfreaks", "~> 0.32.0"
+gem "whoisfreaks", "~> 0.33.0"
 ```
 
 ## Get an API key
@@ -220,6 +220,7 @@ All URIs are relative to `https://api.whoisfreaks.com`. Each method links to its
 | WhoisFreaks::DomainAvailabilityApi | [bulk_domain_availability_v2](docs/DomainAvailabilityApi.md#bulk_domain_availability_v2) | POST /v2.0/domain/availability | Bulk Domain Availability Check |
 | WhoisFreaks::DomainAvailabilityApi | [domain_availability_v2](docs/DomainAvailabilityApi.md#domain_availability_v2) | GET /v2.0/domain/availability | Domain Availability Check with Suggestions |
 | WhoisFreaks::TyposquattingApi | [typosquatting](docs/TyposquattingApi.md#typosquatting) | GET /v3.0/domain/typos | Typosquatting Lookup |
+| WhoisFreaks::TyposquattingApi | [typosquatting_v31](docs/TyposquattingApi.md#typosquatting_v31) | GET /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 | WhoisFreaks::DomainReputationApi | [domain_reputation](docs/DomainReputationApi.md#domain_reputation) | GET /v1/domain/security | Domain Reputation Lookup |
 
 ### IP geolocation and reputation

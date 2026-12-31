@@ -6,6 +6,7 @@ All URIs are relative to *https://api.whoisfreaks.com*
 | ------ | ------------ | ----------- |
 | [**subdomain_typosquatting**](TyposquattingApi.md#subdomain_typosquatting) | **GET** /v3.0/subdomains/typos | Subdomain Typosquatting Lookup |
 | [**typosquatting**](TyposquattingApi.md#typosquatting) | **GET** /v3.0/domain/typos | Typosquatting Lookup |
+| [**typosquatting_v31**](TyposquattingApi.md#typosquatting_v31) | **GET** /v3.1/domain/typos | Typosquatting Lookup with Variant Type (v3.1) |
 
 
 ## subdomain_typosquatting
@@ -155,6 +156,85 @@ end
 ### Return type
 
 [**TyposquattingResponse**](TyposquattingResponse.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## typosquatting_v31
+
+> <TyposquattingResponseV31> typosquatting_v31(opts)
+
+Typosquatting Lookup with Variant Type (v3.1)
+
+Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+
+### Examples
+
+```ruby
+require 'time'
+require 'whoisfreaks'
+# setup authorization
+WhoisFreaks.configure do |config|
+  # Configure API key authorization: ApiKeyAuth
+  config.api_key['apiKey'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['apiKey'] = 'Bearer'
+end
+
+api_instance = WhoisFreaks::TyposquattingApi.new
+opts = {
+  keyword: 'whoisfreaks', # String | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+  pattern: 'whois*', # String | Wildcard search string, where '*' matches any characters. Pass either keyword or pattern, not both.
+  page_token: 'page_token_example', # String | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+  include_combos: true # Boolean | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+}
+
+begin
+  # Typosquatting Lookup with Variant Type (v3.1)
+  result = api_instance.typosquatting_v31(opts)
+  p result
+rescue WhoisFreaks::ApiError => e
+  puts "Error when calling TyposquattingApi->typosquatting_v31: #{e}"
+end
+```
+
+#### Using the typosquatting_v31_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<TyposquattingResponseV31>, Integer, Hash)> typosquatting_v31_with_http_info(opts)
+
+```ruby
+begin
+  # Typosquatting Lookup with Variant Type (v3.1)
+  data, status_code, headers = api_instance.typosquatting_v31_with_http_info(opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <TyposquattingResponseV31>
+rescue WhoisFreaks::ApiError => e
+  puts "Error when calling TyposquattingApi->typosquatting_v31_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **keyword** | **String** | Brand or label to find lookalike domains for. Pass either keyword or pattern, not both. | [optional] |
+| **pattern** | **String** | Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both. | [optional] |
+| **page_token** | **String** | Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it. | [optional] |
+| **include_combos** | **Boolean** | Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page. | [optional][default to false] |
+
+### Return type
+
+[**TyposquattingResponseV31**](TyposquattingResponseV31.md)
 
 ### Authorization
 

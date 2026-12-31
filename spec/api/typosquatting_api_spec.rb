@@ -62,4 +62,19 @@ describe 'TyposquattingApi' do
     end
   end
 
+  # unit tests for typosquatting_v31
+  # Typosquatting Lookup with Variant Type (v3.1)
+  # Find registered domains that look like a brand. Same request, results and price as v3.0; v3.1 also returns variantType for each domain, which says what kind of lookalike it is. Pass either keyword or pattern, not both. 5 credits per page.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :keyword Brand or label to find lookalike domains for. Pass either keyword or pattern, not both.
+  # @option opts [String] :pattern Wildcard search string, where &#39;*&#39; matches any characters. Pass either keyword or pattern, not both.
+  # @option opts [String] :page_token Token from nextPageToken in the previous response, needed from page 2 onward. Send it with the original keyword or pattern, and send includeCombos again if the first request used it.
+  # @option opts [Boolean] :include_combos Set true to also return registered domains whose name starts with the keyword, such as googlepay.net for google. Works only with keyword and is ignored with pattern. Send it again with pageToken on every page.
+  # @return [TyposquattingResponseV31]
+  describe 'typosquatting_v31 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
 end
